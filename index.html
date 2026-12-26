@@ -1,0 +1,3988 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HACKTRIX 2K27 — 24-Hour National Level Hackathon | Clustrix × Onyx Edutech</title>
+  <meta name="description" content="HACKTRIX 2K27 is a 24-hour national-level offline hackathon hosted by Clustrix (CSE – Data Science) at St. Peter's Engineering College (SPEC), Maisammaguda, in official collaboration with Onyx Edutech. 19–20 February 2027 · ₹60,000 Prize Pool." />
+  <meta property="og:title" content="HACKTRIX 2K27 — 24-Hour National Level Hackathon" />
+  <meta property="og:description" content="19–20 February 2027 at St. Peter's Engineering College, Maisammaguda. ₹60,000 Prize Pool · Max 70 Teams · 3–4 Members per Team · Official Collaboration with Onyx Edutech." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#07070a" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- qrcodejs CDN for scannable team entry QR codes (with deterministic canvas fallback) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+  <style>
+    /* ------------------------------------------------------------------
+       1. Design Tokens & Reset
+       ------------------------------------------------------------------ */
+    :root {
+      --bg: #07070a;
+      --bg-elevated: #0d0e13;
+      --surface: rgba(14, 16, 22, 0.72);
+      --surface-strong: rgba(18, 20, 28, 0.9);
+      --surface-hover: rgba(24, 27, 38, 0.86);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f3f5f9;
+      --text-secondary: #a1a9b8;
+      --text-muted: #70798c;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.34);
+      --gold: #e8c468;
+      --gold-border: rgba(232, 196, 104, 0.34);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.1);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.11);
+      --success-border: rgba(52, 211, 153, 0.36);
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --nav-height: 68px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --container: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 18px);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      letter-spacing: 0.005em;
+      overflow-x: clip;
+      position: relative;
+    }
+
+    body.modal-open { overflow: hidden; }
+    img, svg { display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding-inline: 18px; }
+    }
+
+    /* ------------------------------------------------------------------
+       2. Multi-Layered Animated Background (Obsidian + Clustrix Logo + Grid)
+       ------------------------------------------------------------------ */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* Layer 1: Dark vignette & deep obsidian base with slow-drifting radial glow mesh */
+    .ambient-mesh {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(42% 36% at 22% 18%, rgba(56, 189, 248, 0.12), transparent 68%),
+        radial-gradient(38% 34% at 78% 24%, rgba(99, 102, 241, 0.08), transparent 66%),
+        radial-gradient(36% 32% at 50% 82%, rgba(56, 189, 248, 0.06), transparent 70%);
+      filter: blur(44px);
+      will-change: transform;
+      animation: meshFloat 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes meshFloat {
+      0% { transform: translate3d(-1.6%, -1%, 0) scale(1); }
+      50% { transform: translate3d(1.2%, 1.6%, 0) scale(1.045); }
+      100% { transform: translate3d(-0.6%, 2.2%, 0) scale(1.015); }
+    }
+
+    /* Layer 2: Clustrix background logo with breathing, slow drift, light sweep, orbital rings & scroll parallax */
+    .clustrix-bg-parallax {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .clustrix-bg-rings {
+      position: absolute;
+      width: min(760px, 92vw);
+      height: min(760px, 92vw);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .clustrix-bg-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px dashed rgba(56, 189, 248, 0.14);
+      will-change: transform;
+      animation: ringSpinSlow 46s linear infinite;
+    }
+
+    .clustrix-bg-ring.inner {
+      inset: 14%;
+      border-style: solid;
+      border-color: rgba(56, 189, 248, 0.08) transparent rgba(148, 163, 184, 0.12) transparent;
+      animation: ringSpinReverse 32s linear infinite;
+    }
+
+    @keyframes ringSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes ringSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .clustrix-bg-drift {
+      position: relative;
+      width: min(940px, 95vw);
+      aspect-ratio: 1 / 1;
+      max-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.16;
+      mix-blend-mode: screen;
+      will-change: transform, opacity;
+      animation: logoBreathe 14s ease-in-out infinite alternate;
+      overflow: hidden;
+    }
+
+    /* Invert black-on-white logo to luminous white-on-black so screen blend hides white completely */
+    .clustrix-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: invert(1) contrast(1.24) brightness(1.06) drop-shadow(0 0 28px rgba(56, 189, 248, 0.35));
+      user-select: none;
+    }
+
+    .clustrix-bg-scan {
+      position: absolute;
+      inset: -30%;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(56, 189, 248, 0.28) 49%,
+        rgba(224, 242, 254, 0.4) 50%,
+        rgba(56, 189, 248, 0.2) 52%,
+        transparent 62%
+      );
+      mix-blend-mode: color-dodge;
+      will-change: transform;
+      animation: logoShimmer 9s ease-in-out infinite;
+    }
+
+    @keyframes logoBreathe {
+      0% { transform: scale(0.95) rotate(-1.4deg) translate3d(-10px, -8px, 0); opacity: 0.11; }
+      50% { transform: scale(1.02) rotate(0.9deg) translate3d(10px, 4px, 0); opacity: 0.19; }
+      100% { transform: scale(1.06) rotate(-0.6deg) translate3d(-4px, 12px, 0); opacity: 0.14; }
+    }
+
+    @keyframes logoShimmer {
+      0% { transform: translate3d(-65%, -20%, 0); }
+      55%, 100% { transform: translate3d(65%, 20%, 0); }
+    }
+
+    /* Floating ambient data nodes */
+    .ambient-particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-node {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+      will-change: transform, opacity;
+      animation: nodeFloat linear infinite;
+    }
+
+    .ambient-node:nth-child(1) { left: 12%; top: 78%; animation-duration: 18s; animation-delay: 0s; }
+    .ambient-node:nth-child(2) { left: 26%; top: 64%; animation-duration: 22s; animation-delay: -5s; width: 4px; height: 4px; }
+    .ambient-node:nth-child(3) { left: 41%; top: 88%; animation-duration: 20s; animation-delay: -9s; }
+    .ambient-node:nth-child(4) { left: 63%; top: 72%; animation-duration: 16s; animation-delay: -3s; width: 4px; height: 4px; }
+    .ambient-node:nth-child(5) { left: 78%; top: 84%; animation-duration: 24s; animation-delay: -11s; }
+    .ambient-node:nth-child(6) { left: 89%; top: 60%; animation-duration: 19s; animation-delay: -6s; }
+
+    @keyframes nodeFloat {
+      0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+      18% { opacity: 0.75; }
+      82% { opacity: 0.45; }
+      100% { transform: translate3d(26px, -420px, 0) scale(1.2); opacity: 0; }
+    }
+
+    .ambient-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 78% 72% at 50% 45%, transparent 32%, rgba(7, 7, 10, 0.86) 100%);
+    }
+
+    /* Layer 3: Subtle ambient grid overlay */
+    .ambient-grid {
+      position: absolute;
+      inset: -120px 0 0 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 85% 68% at 50% 24%, #000 18%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 68% at 50% 24%, #000 18%, transparent 78%);
+      will-change: transform;
+      animation: gridDrift 28s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 64px 64px; }
+    }
+
+    .page-content { position: relative; z-index: 1; }
+
+    /* ------------------------------------------------------------------
+       3. Top Scroll Progress Bar (GPU scaleX)
+       ------------------------------------------------------------------ */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .scroll-progress-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.65), #7dd3fc 70%, #f3f5f9);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+      will-change: transform;
+    }
+
+    /* ------------------------------------------------------------------
+       4. Sticky Glassmorphic Navigation Bar
+       ------------------------------------------------------------------ */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 100;
+      background: rgba(7, 7, 10, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+    }
+
+    .site-header.scrolled {
+      background: rgba(7, 7, 10, 0.9);
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-block;
+      padding: 6px 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .nav-link:hover, .nav-link.active { color: var(--text); }
+    .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .hamburger:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--border-strong); }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      z-index: 95;
+      background: rgba(9, 10, 14, 0.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 16px 20px 24px;
+      transform: translateY(-10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
+    }
+
+    .mobile-drawer.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .mobile-nav-list { list-style: none; display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 10px;
+      min-height: 44px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: color 180ms var(--ease-out);
+    }
+
+    .mobile-nav-link.active, .mobile-nav-link:hover { color: var(--text); }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hamburger { display: inline-flex; }
+      .mobile-drawer { display: block; }
+    }
+
+    @media (max-width: 520px) { .nav-register-btn { display: none; } }
+
+    /* ------------------------------------------------------------------
+       5. Buttons
+       ------------------------------------------------------------------ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 160ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 200ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--text);
+      color: #07070a;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #ffffff;
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      color: #e0f2fe;
+      border: 1px solid var(--accent-border);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm { min-height: 36px; padding: 7px 14px; font-size: 0.8125rem; }
+    .btn-lg { min-height: 48px; padding: 12px 26px; font-size: 0.9375rem; }
+    .btn-full { width: 100%; }
+
+    /* ------------------------------------------------------------------
+       6. Section Framing & Directional Scroll Reveal Choreography
+       ------------------------------------------------------------------ */
+    section { position: relative; padding-block: 92px; }
+    @media (max-width: 768px) { section { padding-block: 64px; } }
+
+    .section-divider { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .section-header { max-width: 680px; margin-bottom: 44px; }
+    .section-header.center { margin-inline: auto; text-align: center; }
+
+    .section-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Draw-in horizontal accent rules */
+    .section-index::before,
+    .section-header.center .section-index::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.75;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 620ms var(--ease-out) 120ms;
+    }
+
+    .section-header.center .section-index::after { transform-origin: right center; }
+
+    .is-visible .section-index::before,
+    .is-visible .section-index::after,
+    .section-index.is-visible::before {
+      transform: scaleX(1);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-wrap: balance;
+      margin-bottom: 14px;
+    }
+
+    .section-desc { font-size: 1rem; line-height: 1.65; color: var(--text-secondary); text-wrap: pretty; }
+
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: border-color 220ms var(--ease-out), background-color 220ms var(--ease-out), transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+    }
+
+    /* GPU-composited scroll reveals */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out);
+      will-change: opacity, transform;
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0) scale(0.95);
+      transition: opacity 660ms var(--ease-out), transform 660ms var(--ease-out);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible,
+    .reveal-scale.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .delay-1 { transition-delay: 75ms; }
+    .delay-2 { transition-delay: 150ms; }
+    .delay-3 { transition-delay: 225ms; }
+    .delay-4 { transition-delay: 300ms; }
+
+    /* ------------------------------------------------------------------
+       7. Hero Section
+       ------------------------------------------------------------------ */
+    .hero {
+      min-height: min(92vh, 880px);
+      padding-top: calc(var(--nav-height) + 70px);
+      padding-bottom: 72px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-parallax-glow {
+      position: absolute;
+      top: 6%;
+      left: 50%;
+      width: min(920px, 115vw);
+      height: 520px;
+      transform: translate3d(-50%, 0, 0);
+      background: radial-gradient(closest-side at 50% 42%, rgba(56, 189, 248, 0.17), rgba(56, 189, 248, 0.04) 48%, transparent 100%);
+      filter: blur(26px);
+      pointer-events: none;
+      will-change: transform;
+      z-index: 0;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(760px, 95vw);
+      height: min(760px, 95vw);
+      transform: translate3d(-50%, -52%, 0);
+      border: 1px solid rgba(255, 255, 255, 0.045);
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform;
+      z-index: 0;
+    }
+
+    .hero-orbit::before {
+      content: "";
+      position: absolute;
+      inset: 14%;
+      border: 1px dashed rgba(56, 189, 248, 0.12);
+      border-radius: 50%;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin-inline: auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker .sep { color: var(--text-muted); }
+    .hero-partner { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 24px; }
+    .hero-partner strong { color: var(--text); font-weight: 600; }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.85rem, 7vw, 5.25rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      color: var(--text);
+      text-wrap: balance;
+      margin-bottom: 20px;
+    }
+
+    .hero-title .accent-word {
+      background: linear-gradient(180deg, #ffffff 10%, #7dd3fc 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.55vw, 1.15rem);
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 660px;
+      text-wrap: pretty;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle strong { color: var(--text); font-weight: 500; }
+
+    .hero-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-meta-line .highlight { color: var(--text); font-weight: 500; }
+    .hero-meta-line .dot { color: var(--text-muted); }
+
+    .countdown-wrap { width: 100%; max-width: 590px; margin-bottom: 36px; }
+    .countdown-caption { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 12px; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    .countdown-cell {
+      padding: 18px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(13, 15, 22, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .countdown-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.7rem, 3.6vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .countdown-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--text-muted); }
+
+    .countdown-live-msg {
+      padding: 18px 24px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    @media (max-width: 520px) {
+      .countdown-grid { gap: 8px; }
+      .countdown-cell { padding: 14px 8px; }
+    }
+
+    .hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+
+    /* ------------------------------------------------------------------
+       8. About, Stats & Partner Banner
+       ------------------------------------------------------------------ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    .about-prose { font-size: 1.02rem; line-height: 1.75; color: var(--text-secondary); max-width: 62ch; }
+    .about-prose p + p { margin-top: 16px; }
+    .about-prose strong { color: var(--text); font-weight: 500; }
+
+    .about-facts { border-top: 1px solid var(--border); }
+
+    .about-fact-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .about-fact-label { color: var(--text-muted); flex-shrink: 0; }
+    .about-fact-val { color: var(--text); text-align: right; font-weight: 500; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px; }
+    @media (max-width: 820px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .stat-card { padding: 26px 24px; display: flex; flex-direction: column; gap: 8px; }
+    .stat-card:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+
+    .stat-number {
+      font-family: var(--font-mono);
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-number.accent { color: #7dd3fc; }
+    .stat-label { font-size: 0.875rem; color: var(--text-secondary); }
+
+    .partner-banner {
+      padding: 32px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      background: linear-gradient(125deg, rgba(56, 189, 248, 0.06), rgba(15, 17, 23, 0.84) 48%, rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--radius-xl);
+    }
+
+    .partner-copy { max-width: 480px; }
+    .partner-kicker { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.09em; color: var(--accent); margin-bottom: 8px; }
+    .partner-title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .partner-desc { font-size: 0.9rem; color: var(--text-secondary); }
+    .partner-lockup { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .partner-entity { display: flex; flex-direction: column; gap: 2px; }
+
+    .partner-name {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .partner-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .partner-cross { font-family: var(--font-mono); font-size: 1.1rem; color: var(--text-muted); user-select: none; }
+
+    @media (max-width: 640px) {
+      .partner-banner { padding: 24px; }
+      .partner-lockup { gap: 16px; }
+    }
+
+    /* ------------------------------------------------------------------
+       9. Prize Pool Section
+       ------------------------------------------------------------------ */
+    .prize-hero {
+      padding: 44px 40px;
+      text-align: center;
+      margin-bottom: 24px;
+      background:
+        radial-gradient(60% 100% at 50% 0%, rgba(56, 189, 248, 0.14), transparent 72%),
+        var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: var(--radius-xl);
+    }
+
+    .prize-kicker { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 12px; }
+
+    .prize-amount {
+      font-family: var(--font-mono);
+      font-size: clamp(2.85rem, 6.4vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 14px;
+    }
+
+    .prize-note { max-width: 560px; margin-inline: auto; font-size: 0.96rem; color: var(--text-secondary); line-height: 1.6; }
+
+    .prize-perks-line {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .prize-perks-line .sep { color: var(--text-muted); }
+
+    .podium-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; margin-bottom: 20px; }
+
+    @media (max-width: 820px) {
+      .podium-grid { grid-template-columns: 1fr; }
+      .podium-first { order: -1; }
+    }
+
+    .podium-card { padding: 32px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .podium-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+
+    .podium-first {
+      border-color: var(--gold-border);
+      background:
+        radial-gradient(75% 65% at 50% 0%, rgba(232, 196, 104, 0.11), transparent 72%),
+        var(--surface-strong);
+    }
+
+    .podium-first:hover { border-color: rgba(232, 196, 104, 0.55); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45); }
+    .podium-rank { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px; }
+    .podium-first .podium-rank { color: var(--gold); }
+    .podium-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 8px; }
+    .podium-tbd { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 500; color: var(--text-secondary); padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .podium-first .podium-tbd { color: #f6e3aa; border-bottom-color: rgba(232, 196, 104, 0.22); }
+    .podium-includes { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 0.875rem; color: var(--text-secondary); }
+    .podium-includes li { padding-left: 14px; position: relative; }
+    .podium-includes li::before { content: "—"; position: absolute; left: 0; color: var(--text-muted); }
+
+    .special-prizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 700px) { .special-prizes { grid-template-columns: 1fr; } }
+    .special-card { padding: 24px 26px; display: flex; flex-direction: column; gap: 6px; }
+    .special-card:hover { border-color: var(--border-strong); }
+    .special-kicker { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--accent); }
+    .special-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--text); }
+    .special-desc { font-size: 0.89rem; color: var(--text-secondary); }
+
+    /* ------------------------------------------------------------------
+       10. Interactive Tracks Section
+       ------------------------------------------------------------------ */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 17, 23, 0.78);
+      border: 1px solid var(--border);
+      width: fit-content;
+      max-width: 100%;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      padding: 9px 16px;
+      min-height: 38px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .filter-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+    .filter-btn.active { background: var(--text); color: #07070a; font-weight: 600; }
+
+    .tracks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 760px) { .tracks-grid { grid-template-columns: 1fr; } }
+
+    .track-card { padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; text-align: left; width: 100%; cursor: pointer; }
+    .track-card:hover { border-color: var(--accent-border); background: var(--surface-hover); transform: translateY(-4px); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42); }
+    .track-card.hidden-track { display: none; }
+    .track-card.fade-in { animation: fadeUp 320ms var(--ease-out) both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .track-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+
+    .track-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .track-num { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .track-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; color: var(--text); margin-bottom: 10px; }
+    .track-desc { font-size: 0.94rem; line-height: 1.65; color: var(--text-secondary); margin-bottom: 18px; }
+    .track-meta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; }
+
+    .track-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.85rem; font-weight: 500; color: var(--text); }
+    .track-arrow { color: var(--accent); transition: transform 200ms var(--ease-out); }
+    .track-card:hover .track-arrow { transform: translateX(4px); }
+
+    /* ------------------------------------------------------------------
+       11. Interactive Schedule & Key Milestones
+       ------------------------------------------------------------------ */
+    .schedule-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+    .schedule-top .section-header { margin-bottom: 0; }
+
+    .schedule-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 17, 23, 0.88);
+      border: 1px solid var(--border);
+    }
+
+    .schedule-tab-btn {
+      padding: 9px 18px;
+      min-height: 40px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .schedule-tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+    .schedule-tab-btn.active { background: var(--text); color: #07070a; }
+
+    .schedule-block { display: none; max-width: 860px; }
+    .schedule-block.active { display: block; animation: fadeUp 340ms var(--ease-out) both; }
+    .schedule-block + .schedule-block.active { margin-top: 44px; }
+
+    .schedule-block-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-wrap { position: relative; }
+
+    .timeline-rail {
+      position: absolute;
+      left: 9px;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: 2px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .timeline-rail-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, var(--accent), rgba(56, 189, 248, 0.35));
+      transform-origin: 50% 0;
+      transform: scaleY(0);
+      transition: transform 900ms var(--ease-out);
+    }
+
+    .timeline-rail-fill.filled { transform: scaleY(1); }
+
+    .timeline-list { list-style: none; padding-left: 34px; display: flex; flex-direction: column; gap: 12px; }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 188px 1fr;
+      align-items: baseline;
+      gap: 16px 24px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      transition: border-color 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+
+    .timeline-item:hover { border-color: var(--border-strong); transform: translateX(4px); }
+    .timeline-item.highlight { border-color: var(--accent-border); background: linear-gradient(90deg, rgba(56, 189, 248, 0.07), var(--surface) 60%); }
+
+    .timeline-node {
+      position: absolute;
+      left: -30px;
+      top: 23px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.1);
+    }
+
+    .timeline-item.highlight .timeline-node { background: var(--accent); }
+    .timeline-time { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .timeline-heading { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--text); line-height: 1.35; }
+
+    @media (max-width: 680px) {
+      .timeline-item { grid-template-columns: 1fr; gap: 6px; padding: 16px 18px; }
+      .timeline-time { white-space: normal; }
+    }
+
+    .milestones-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 1000px) { .milestones-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .milestones-grid { grid-template-columns: 1fr; } }
+
+    .milestone-card { padding: 22px 20px; display: flex; flex-direction: column; gap: 10px; border-color: rgba(56, 189, 248, 0.18); }
+    .milestone-time { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .milestone-title { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; color: var(--text); line-height: 1.35; }
+
+    /* ------------------------------------------------------------------
+       12. Organizing Team Directory
+       ------------------------------------------------------------------ */
+    .team-groups { display: flex; flex-direction: column; gap: 40px; }
+
+    .team-group-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .team-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 860px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 580px) { .team-grid, .team-grid.cols-2 { grid-template-columns: 1fr; } }
+
+    .person-card { padding: 22px; display: flex; align-items: center; gap: 16px; }
+    .person-card:hover { border-color: var(--border-strong); background: var(--surface-hover); transform: translateY(-2px); }
+
+    .person-monogram {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .person-card.lead .person-monogram { background: var(--accent-soft); border-color: var(--accent-border); color: #bae6fd; }
+    .person-info { min-width: 0; }
+    .person-name { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .person-role { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.4; margin-top: 2px; }
+    .person-phone { display: inline-block; margin-top: 4px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .person-phone:hover { color: #bae6fd; text-decoration: underline; }
+
+    /* ------------------------------------------------------------------
+       13. FAQ Accordion
+       ------------------------------------------------------------------ */
+    .faq-list { max-width: 820px; margin-inline: auto; border-top: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 22px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: color 180ms var(--ease-out);
+    }
+
+    .faq-trigger:hover { color: #bae6fd; }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+      transition: transform 240ms var(--ease-out), border-color 200ms var(--ease-out), color 200ms var(--ease-out);
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); border-color: var(--accent-border); color: var(--accent); }
+    .faq-answer-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 280ms var(--ease-out); }
+    .faq-item.open .faq-answer-wrap { grid-template-rows: 1fr; }
+    .faq-answer-inner { overflow: hidden; }
+    .faq-answer { padding: 0 44px 22px 4px; font-size: 0.94rem; line-height: 1.7; color: var(--text-secondary); }
+    .faq-answer strong { color: var(--text); font-weight: 500; }
+
+    /* ------------------------------------------------------------------
+       14. Closing Callout & Footer with Clustrix & SPEC Logos
+       ------------------------------------------------------------------ */
+    .cta-banner {
+      padding: 56px 40px;
+      text-align: center;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(65% 110% at 50% 0%, rgba(56, 189, 248, 0.13), transparent 72%),
+        var(--surface);
+      border: 1px solid var(--border-strong);
+    }
+
+    .cta-banner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-wrap: balance;
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p { max-width: 540px; margin: 0 auto 28px; font-size: 0.98rem; color: var(--text-secondary); }
+    .cta-btn-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+    .organizer-bar { margin-top: 20px; font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+
+    .site-footer { border-top: 1px solid rgba(255, 255, 255, 0.08); padding-block: 56px 36px; background: rgba(5, 5, 8, 0.8); }
+    .footer-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 18px; }
+
+    .footer-logo-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+    }
+
+    .footer-logo-slot img { height: 40px; width: auto; max-width: 140px; object-fit: contain; }
+    .footer-logo-slot img.clustrix-logo-invert { filter: invert(1) contrast(1.18); mix-blend-mode: screen; max-width: 132px; }
+    .footer-logo-label { display: flex; flex-direction: column; line-height: 1.25; }
+    .footer-logo-label strong { font-family: var(--font-display); font-size: 0.9rem; color: var(--text); }
+    .footer-logo-label span { font-size: 0.72rem; color: var(--text-muted); }
+
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 0.9fr 1fr; gap: 40px; margin-bottom: 44px; }
+    @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
+    .footer-copy { font-size: 0.9rem; color: var(--text-secondary); max-width: 440px; line-height: 1.65; }
+    .footer-copy strong { color: var(--text); font-weight: 500; }
+    .footer-heading { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--text); }
+    .footer-venue { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.68; }
+    .footer-venue strong { color: var(--text); font-weight: 500; }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .back-to-top:hover { color: var(--text); border-color: var(--border-strong); background: rgba(255, 255, 255, 0.05); }
+
+    /* ------------------------------------------------------------------
+       15. Modals, Payment QR Proof Uploader & Unique Team QR Pass
+       ------------------------------------------------------------------ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(3, 4, 7, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out);
+    }
+
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 660px;
+      max-height: min(92vh, 900px);
+      overflow-y: auto;
+      background: #0d0f16;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+      transform: translate3d(0, 18px, 0) scale(0.985);
+      transition: transform 240ms var(--ease-out);
+    }
+
+    .modal-backdrop.open .modal-dialog { transform: translate3d(0, 0, 0) scale(1); }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 28px 16px;
+      background: rgba(13, 15, 22, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title { font-family: var(--font-display); font-size: 1.38rem; font-weight: 700; letter-spacing: -0.025em; color: var(--text); line-height: 1.2; }
+    .modal-subtitle { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .modal-close:hover { color: var(--text); border-color: var(--border-strong); background: rgba(255, 255, 255, 0.06); }
+    .modal-body { padding: 22px 28px 28px; }
+
+    @media (max-width: 560px) {
+      .modal-backdrop { padding: 10px; }
+      .modal-header { padding: 18px 18px 14px; }
+      .modal-body { padding: 18px; }
+    }
+
+    .track-detail-lead { font-size: 0.95rem; line-height: 1.65; color: var(--text-secondary); margin-bottom: 22px; }
+    .detail-block { margin-bottom: 20px; }
+    .detail-label { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 10px; }
+    .detail-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; color: var(--text-secondary); }
+    .detail-list li { padding-left: 16px; position: relative; }
+    .detail-list li::before { content: "—"; position: absolute; left: 0; color: var(--text-muted); }
+
+    .stack-prose {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .slot-status-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+    }
+
+    .slot-status-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .slot-status-bar.full { background: var(--danger-soft); border-color: var(--danger-border); color: #fecaca; }
+    .slot-count-mono { font-family: var(--font-mono); font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+    .slot-remaining-mono { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .slot-status-bar.full .slot-remaining-mono { color: var(--danger); }
+    .slot-note { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+    .slot-meter {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .slot-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #818cf8);
+      transition: width 500ms var(--ease-out);
+    }
+
+    .slot-status-bar.full .slot-meter-fill,
+    .cta-live-counter.full .slot-meter-fill {
+      background: var(--danger);
+    }
+
+    .slot-status-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slot-refresh-btn {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .slot-refresh-btn:hover { color: var(--text); border-color: var(--border-strong); background: rgba(255, 255, 255, 0.07); }
+
+    .cta-live-counter {
+      max-width: 440px;
+      margin: 0 auto 24px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .cta-live-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .cta-live-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .cta-live-num {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cta-live-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .cta-live-source {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      color: var(--success);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--success-border);
+      background: var(--success-soft);
+      white-space: nowrap;
+    }
+    .toast-inline { font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px; min-height: 18px; text-align: center; }
+
+    /* Form Grid */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field.full { grid-column: 1 / -1; }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-label { font-size: 0.82rem; font-weight: 500; color: var(--text); }
+
+    .form-input, .form-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 8, 12, 0.88);
+      border: 1px solid var(--border-strong);
+      font-size: 0.9rem;
+      color: var(--text);
+      transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a9b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 38px;
+    }
+
+    .form-select option { background: #0d0f16; color: #f3f5f9; }
+    .form-input::placeholder { color: #5b6375; }
+    .form-input:focus, .form-select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
+    .form-field.invalid .form-input, .form-field.invalid .form-select { border-color: var(--danger); }
+    .field-error { font-size: 0.75rem; color: var(--danger); min-height: 15px; line-height: 1.3; }
+
+    .members-box {
+      grid-column: 1 / -1;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) { .members-box { grid-template-columns: 1fr; } }
+    .members-heading { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--text-muted); }
+
+    /* Payment QR & Proof Box */
+    .payment-box {
+      grid-column: 1 / -1;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 12, 18, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      display: grid;
+      grid-template-columns: 176px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 600px) {
+      .payment-box { grid-template-columns: 1fr; }
+    }
+
+    .payment-qr-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .payment-qr-slot {
+      width: 176px;
+      height: 176px;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(56, 189, 248, 0.45);
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      text-align: center;
+      color: var(--text-secondary);
+      overflow: hidden;
+    }
+
+    .payment-qr-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 6px;
+    }
+
+    .payment-qr-caption {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .payment-proof-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .payment-box-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .fee-inline {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .fee-inline strong {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      color: #e0f2fe;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dropzone {
+      position: relative;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.02);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .dropzone-label { font-size: 0.82rem; font-weight: 500; color: var(--text); }
+    .dropzone-hint { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+
+    .proof-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-strong);
+    }
+
+    .proof-preview img {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .proof-pdf-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .proof-meta { min-width: 0; flex: 1; }
+    .proof-name { font-size: 0.82rem; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .proof-size { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+
+    .proof-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .proof-note { font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; }
+
+    .form-actions { grid-column: 1 / -1; margin-top: 4px; display: flex; flex-direction: column; gap: 8px; }
+    .form-disclaimer { font-size: 0.75rem; color: var(--text-muted); text-align: center; line-height: 1.5; }
+
+    /* Confirmation & Team QR Pass */
+    .success-view { text-align: center; }
+
+    .success-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .success-desc { font-size: 0.9rem; color: var(--text-secondary); max-width: 460px; margin: 0 auto 16px; }
+
+    .webhook-note {
+      font-size: 0.78rem;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .pass-card {
+      text-align: left;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: #0a0c12;
+      border: 1px solid var(--accent-border);
+      margin-bottom: 18px;
+    }
+
+    .pass-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pass-event { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .pass-id { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+    .pass-body { display: grid; grid-template-columns: 168px 1fr; gap: 20px; align-items: center; }
+    @media (max-width: 560px) { .pass-body { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+
+    .qr-frame {
+      width: 168px;
+      height: 168px;
+      padding: 10px;
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .qr-frame canvas, .qr-frame img { width: 148px !important; height: 148px !important; display: block; }
+
+    .pass-details { width: 100%; display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; }
+    .pass-row { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 5px; }
+    .pass-row span:first-child { color: var(--text-muted); flex-shrink: 0; }
+    .pass-row span:last-child { color: var(--text); text-align: right; word-break: break-word; }
+    .pass-foot { margin-top: 12px; font-family: var(--font-mono); font-size: 0.71rem; color: var(--text-muted); text-align: center; }
+
+    .success-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 12px; }
+    .success-secondary { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    /* ------------------------------------------------------------------
+       16. Printable Pass View (@media print)
+       ------------------------------------------------------------------ */
+    @media print {
+      body.printing-pass > *:not(#registerModal) { display: none !important; }
+      body.printing-pass { background: #ffffff !important; color: #111827 !important; }
+      body.printing-pass #registerModal { position: static !important; opacity: 1 !important; background: #ffffff !important; backdrop-filter: none !important; padding: 0 !important; }
+      body.printing-pass #registerModal .modal-dialog { max-width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border: none !important; background: #ffffff !important; transform: none !important; }
+      body.printing-pass .modal-header,
+      body.printing-pass .success-icon,
+      body.printing-pass .success-title,
+      body.printing-pass .success-desc,
+      body.printing-pass .webhook-note,
+      body.printing-pass .success-actions,
+      body.printing-pass .success-secondary,
+      body.printing-pass #registrationForm { display: none !important; }
+      body.printing-pass .pass-card { background: #ffffff !important; color: #111827 !important; border: 2px solid #111827 !important; margin: 24px auto !important; max-width: 620px !important; }
+      body.printing-pass .pass-event, body.printing-pass .pass-row span:last-child { color: #111827 !important; }
+      body.printing-pass .pass-id { color: #0284c7 !important; }
+      body.printing-pass .pass-row { border-bottom-color: #d1d5db !important; }
+      body.printing-pass .pass-row span:first-child, body.printing-pass .pass-foot { color: #4b5563 !important; }
+    }
+
+    /* ------------------------------------------------------------------
+       17. Reduced Motion Accessibility
+       ------------------------------------------------------------------ */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ambient-grid, .ambient-mesh, .clustrix-bg-drift, .clustrix-bg-scan, .clustrix-bg-ring, .ambient-node { animation: none !important; }
+      .reveal, .reveal-scale { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .section-index::before, .section-index::after, .timeline-rail-fill { transform: scale(1) !important; transition: none !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Multi-Layered Animated Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <!-- Layer 1: Obsidian radial glow mesh -->
+    <div class="ambient-mesh" id="ambientMesh"></div>
+    <!-- Layer 2: Provided Clustrix Logo breathing, drifting, light sweep, orbital rings & parallax backdrop -->
+    <div class="clustrix-bg-parallax" id="clustrixBgParallax">
+      <div class="clustrix-bg-rings">
+        <div class="clustrix-bg-ring"></div>
+        <div class="clustrix-bg-ring inner"></div>
+      </div>
+      <div class="clustrix-bg-drift">
+        <img
+          id="clustrixBgImg"
+          class="clustrix-bg-img"
+          alt=""
+          src="/assets/aistudio/Your_paragraph_text_20261222_132947_0000_97fd1493.png"
+          onerror="this.onerror=null;this.style.filter='none';this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22%3E%3Cpolygon points=%22128,16 226,72 226,184 128,240 30,184 30,72%22 fill=%22none%22 stroke=%22%2338bdf8%22 stroke-width=%224%22/%3E%3Ccircle cx=%22128%22 cy=%2296%22 r=%2216%22 fill=%22%23f3f5f9%22/%3E%3Ccircle cx=%2286%22 cy=%22160%22 r=%2213%22 fill=%22%2338bdf8%22/%3E%3Ccircle cx=%22170%22 cy=%22160%22 r=%2213%22 fill=%22%2338bdf8%22/%3E%3C/svg%3E';"
+        />
+        <div class="clustrix-bg-scan"></div>
+      </div>
+    </div>
+    <!-- Subtle floating ambient data nodes -->
+    <div class="ambient-particles">
+      <span class="ambient-node"></span>
+      <span class="ambient-node"></span>
+      <span class="ambient-node"></span>
+      <span class="ambient-node"></span>
+      <span class="ambient-node"></span>
+      <span class="ambient-node"></span>
+    </div>
+    <div class="ambient-vignette"></div>
+    <!-- Layer 3: Subtle ambient grid overlay -->
+    <div class="ambient-grid" id="ambientGrid"></div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="HACKTRIX 2K27 Home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" stroke="#38bdf8" stroke-width="1.8" />
+          <path d="M8 7.5V16.5M16 7.5V16.5M8 12H16" stroke="#f3f5f9" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>HACKTRIX 2K27</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="desktopNav">
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#prizes" class="nav-link" data-section="prizes">Prizes</a></li>
+          <li><a href="#tracks" class="nav-link" data-section="tracks">Tracks</a></li>
+          <li><a href="#schedule" class="nav-link" data-section="schedule">Schedule</a></li>
+          <li><a href="#organizers" class="nav-link" data-section="organizers">Organizers</a></li>
+          <li><a href="#faq" class="nav-link" data-section="faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm nav-register-btn" data-open-register>Register Now</button>
+        <button type="button" class="hamburger" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg id="hamburgerIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-nav-list">
+        <li><a href="#about" class="mobile-nav-link" data-section="about">About</a></li>
+        <li><a href="#prizes" class="mobile-nav-link" data-section="prizes">Prizes</a></li>
+        <li><a href="#tracks" class="mobile-nav-link" data-section="tracks">Tracks</a></li>
+        <li><a href="#schedule" class="mobile-nav-link" data-section="schedule">Schedule</a></li>
+        <li><a href="#organizers" class="mobile-nav-link" data-section="organizers">Organizers</a></li>
+        <li><a href="#faq" class="mobile-nav-link" data-section="faq">FAQ</a></li>
+      </ul>
+      <button type="button" class="btn btn-primary btn-full" data-open-register>Register Now</button>
+    </nav>
+  </div>
+
+  <main class="page-content" id="top">
+    <!-- 1. Hero Section -->
+    <section class="hero" aria-label="HACKTRIX 2K27 Launch">
+      <div class="hero-parallax-glow" id="heroGlow" aria-hidden="true"></div>
+      <div class="hero-orbit" id="heroOrbit" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-kicker reveal">
+            <span>24-HR NATIONAL HACKATHON</span>
+            <span class="sep" aria-hidden="true">•</span>
+            <span>19–20 FEB 2027</span>
+          </div>
+
+          <p class="hero-partner reveal delay-1">
+            In Official Collaboration with <strong>Onyx Edutech</strong>
+          </p>
+
+          <h1 class="hero-title reveal delay-1">
+            HACKTRIX <span class="accent-word">2K27</span>
+          </h1>
+
+          <p class="hero-subtitle reveal delay-2">
+            A 24-hour national-level offline hackathon hosted by
+            <strong>Clustrix</strong> (CSE – Data Science) at
+            <strong>St. Peter’s Engineering College (SPEC), Maisammaguda</strong>.
+          </p>
+
+          <div class="hero-meta-line reveal delay-2">
+            <span class="highlight">₹60,000 Prize Pool</span>
+            <span class="dot" aria-hidden="true">|</span>
+            <span>Max 70 Teams</span>
+            <span class="dot" aria-hidden="true">|</span>
+            <span>3–4 Members / Team</span>
+          </div>
+
+          <div class="countdown-wrap reveal delay-3">
+            <div class="countdown-caption">STARTS FEBRUARY 19, 2027 · 09:00 AM IST</div>
+            <div class="countdown-grid" id="countdownGrid" role="timer" aria-live="off" aria-label="Countdown to HACKTRIX 2K27">
+              <div class="countdown-cell">
+                <span class="countdown-value" id="cdDays">00</span>
+                <span class="countdown-label">DAYS</span>
+              </div>
+              <div class="countdown-cell">
+                <span class="countdown-value" id="cdHours">00</span>
+                <span class="countdown-label">HOURS</span>
+              </div>
+              <div class="countdown-cell">
+                <span class="countdown-value" id="cdMinutes">00</span>
+                <span class="countdown-label">MINUTES</span>
+              </div>
+              <div class="countdown-cell">
+                <span class="countdown-value" id="cdSeconds">00</span>
+                <span class="countdown-label">SECONDS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-cta-row reveal delay-4">
+            <button type="button" class="btn btn-primary btn-lg" data-open-register>
+              Register Team
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+            <a href="#tracks" class="btn btn-ghost btn-lg">Explore Tracks</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About, Stats & Official Partner Banner -->
+    <section id="about" class="section-divider">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">01 · ABOUT</div>
+          <h2 class="section-title">24 hours of focused engineering on campus</h2>
+          <p class="section-desc">
+            Take an idea from inauguration to live jury evaluation across four structured sprints, three evaluation rounds, and an overnight build marathon.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-prose reveal">
+            <p>
+              <strong>HACKTRIX 2K27</strong> is a 24-hour national-level offline hackathon hosted by
+              <strong>Clustrix</strong>, the CSE – Data Science technical club at
+              <strong>St. Peter’s Engineering College (SPEC), Maisammaguda</strong>, in official collaboration with
+              <strong>Onyx Edutech</strong>.
+            </p>
+            <p>
+              Running continuously from <strong>February 19 to February 20, 2027</strong>, up to <strong>70 teams</strong> of <strong>3–4 members</strong> will architect, ship, and pitch working prototypes across Healthcare, AI Agents, Cyber Security, and Open Innovation—capped by a strict 10:00 AM coding freeze on Day 2 and final jury demos.
+            </p>
+          </div>
+
+          <div class="about-facts reveal delay-1">
+            <div class="about-fact-row">
+              <span class="about-fact-label">Event Level</span>
+              <span class="about-fact-val">National · 24-Hr Offline</span>
+            </div>
+            <div class="about-fact-row">
+              <span class="about-fact-label">Dates</span>
+              <span class="about-fact-val">19–20 February 2027</span>
+            </div>
+            <div class="about-fact-row">
+              <span class="about-fact-label">Registration Fee</span>
+              <span class="about-fact-val">₹399 per participant</span>
+            </div>
+            <div class="about-fact-row">
+              <span class="about-fact-label">Venue</span>
+              <span class="about-fact-val">SPEC, Maisammaguda</span>
+            </div>
+            <div class="about-fact-row">
+              <span class="about-fact-label">Team Capacity</span>
+              <span class="about-fact-val">Max 70 Teams · 3–4 Members</span>
+            </div>
+            <div class="about-fact-row">
+              <span class="about-fact-label">Official Partner</span>
+              <span class="about-fact-val">Onyx Edutech</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Stat Counters -->
+        <div class="stats-grid" id="statsGrid">
+          <div class="glass-card stat-card reveal-scale">
+            <span class="stat-number accent" data-count="60000" data-prefix="₹" data-format="comma">₹0</span>
+            <span class="stat-label">Total Prize Pool</span>
+          </div>
+          <div class="glass-card stat-card reveal-scale delay-1">
+            <span class="stat-number" data-count="70">0</span>
+            <span class="stat-label">Max Teams</span>
+          </div>
+          <div class="glass-card stat-card reveal-scale delay-2">
+            <span class="stat-number">3–4</span>
+            <span class="stat-label">Members / Team</span>
+          </div>
+          <div class="glass-card stat-card reveal-scale delay-3">
+            <span class="stat-number" data-count="24">0</span>
+            <span class="stat-label">Continuous Hours</span>
+          </div>
+        </div>
+
+        <!-- Official Collaboration Banner -->
+        <div class="partner-banner reveal">
+          <div class="partner-copy">
+            <div class="partner-kicker">OFFICIAL COLLABORATION</div>
+            <h3 class="partner-title">Clustrix × Onyx Edutech</h3>
+            <p class="partner-desc">
+              Combining student-led data science execution at SPEC with industry-focused mentorship, evaluation standards, and winner perks from Onyx Edutech.
+            </p>
+          </div>
+          <div class="partner-lockup">
+            <div class="partner-entity">
+              <span class="partner-name">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#38bdf8" stroke-width="1.8" fill="rgba(56,189,248,0.12)" />
+                  <circle cx="12" cy="12" r="3" fill="#f3f5f9" />
+                </svg>
+                Clustrix
+              </span>
+              <span class="partner-sub">CSE – Data Science, SPEC</span>
+            </div>
+            <span class="partner-cross" aria-hidden="true">×</span>
+            <div class="partner-entity">
+              <span class="partner-name">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="4" stroke="#f3f5f9" stroke-width="1.8" fill="rgba(255,255,255,0.05)" />
+                  <path d="M8 12L12 8L16 12L12 16Z" stroke="#38bdf8" stroke-width="1.8" />
+                </svg>
+                Onyx Edutech
+              </span>
+              <span class="partner-sub">Official Event Partner</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Prize Pool Section -->
+    <section id="prizes" class="section-divider">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="section-index">02 · PRIZES</div>
+          <h2 class="section-title">Compete for the ₹60,000 prize pool</h2>
+          <p class="section-desc">
+            Top-performing teams earn cash awards, official certificates, trophies, and recognition perks in collaboration with Onyx Edutech.
+          </p>
+        </div>
+
+        <div class="prize-hero reveal-scale">
+          <div class="prize-kicker">TOTAL PRIZE POOL</div>
+          <div class="prize-amount">₹60,000</div>
+          <p class="prize-note">
+            Final tier-wise prize split across podium winners and special categories is customizable and will be announced ahead of the inauguration ceremony.
+          </p>
+          <div class="prize-perks-line">
+            <span>Winner Trophies &amp; Certificates</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Partner Perks from Onyx Edutech</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>National-Level Recognition</span>
+          </div>
+        </div>
+
+        <div class="podium-grid">
+          <article class="glass-card podium-card reveal-scale delay-1">
+            <div>
+              <div class="podium-rank">02 · RUNNER-UP</div>
+              <h3 class="podium-title">2nd Place</h3>
+              <div class="podium-tbd">Breakdown TBA</div>
+            </div>
+            <ul class="podium-includes">
+              <li>Share of the ₹60,000 prize pool</li>
+              <li>Runner-up trophy &amp; certificates</li>
+              <li>Onyx Edutech partner recognition</li>
+            </ul>
+          </article>
+
+          <article class="glass-card podium-card podium-first reveal-scale">
+            <div>
+              <div class="podium-rank">01 · CHAMPION</div>
+              <h3 class="podium-title">1st Place</h3>
+              <div class="podium-tbd">Breakdown TBA</div>
+            </div>
+            <ul class="podium-includes">
+              <li>Top share of the ₹60,000 prize pool</li>
+              <li>Champion trophy &amp; official certificates</li>
+              <li>Onyx Edutech winner perks &amp; swag</li>
+            </ul>
+          </article>
+
+          <article class="glass-card podium-card reveal-scale delay-2">
+            <div>
+              <div class="podium-rank">03 · SECOND RUNNER-UP</div>
+              <h3 class="podium-title">3rd Place</h3>
+              <div class="podium-tbd">Breakdown TBA</div>
+            </div>
+            <ul class="podium-includes">
+              <li>Share of the ₹60,000 prize pool</li>
+              <li>Third-place trophy &amp; certificates</li>
+              <li>Onyx Edutech partner recognition</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="special-prizes">
+          <div class="glass-card special-card reveal delay-1">
+            <span class="special-kicker">TRACK RECOGNITION · TBA</span>
+            <h3 class="special-title">Track Winners</h3>
+            <p class="special-desc">Top prototypes in Healthcare, AI Agents, Cyber Security, and Open Innovation receive dedicated recognition and certificates.</p>
+          </div>
+          <div class="glass-card special-card reveal delay-2">
+            <span class="special-kicker">JURY HONORS · TBA</span>
+            <h3 class="special-title">Special Mentions</h3>
+            <p class="special-desc">Additional jury awards for strong engineering execution, usability, or high-impact problem framing—allocations to be announced.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Tracks Section -->
+    <section id="tracks" class="section-divider">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">03 · TRACKS</div>
+          <h2 class="section-title">Four problem domains to build in</h2>
+          <p class="section-desc">Filter by theme or click any card to open problem focus areas and suggested tech stacks.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter hackathon tracks">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="healthcare">Healthcare</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ai-agents">AI Agents</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="cyber-security">Cyber Security</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="open-innovation">Open Innovation</button>
+        </div>
+
+        <div class="tracks-grid" id="tracksGrid">
+          <button type="button" class="glass-card track-card reveal" data-track-card="healthcare" aria-label="View details for Healthcare track">
+            <div>
+              <div class="track-head">
+                <span class="track-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 6v12M6 12h12" />
+                    <rect x="3" y="3" width="18" height="18" rx="4" />
+                  </svg>
+                </span>
+                <span class="track-num">Track 01</span>
+              </div>
+              <h3 class="track-title">Healthcare</h3>
+              <p class="track-desc">Build clinical decision-support tools, patient monitoring systems, triage workflows, and preventive health solutions addressing real care gaps.</p>
+              <div class="track-meta">Focus: Diagnostics · Rural Telehealth · Patient Safety</div>
+            </div>
+            <div class="track-foot"><span>View Track Details</span><span class="track-arrow" aria-hidden="true">→</span></div>
+          </button>
+
+          <button type="button" class="glass-card track-card reveal delay-1" data-track-card="ai-agents" aria-label="View details for AI Agents track">
+            <div>
+              <div class="track-head">
+                <span class="track-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <circle cx="5" cy="6" r="2" />
+                    <circle cx="19" cy="6" r="2" />
+                    <circle cx="5" cy="18" r="2" />
+                    <circle cx="19" cy="18" r="2" />
+                    <path d="M7 7.5 10 10M17 7.5 14 10M7 16.5 10 14M17 16.5 14 14" />
+                  </svg>
+                </span>
+                <span class="track-num">Track 02</span>
+              </div>
+              <h3 class="track-title">AI Agents</h3>
+              <p class="track-desc">Architect autonomous multi-step agents that plan, invoke tools, verify outputs, and streamline campus, enterprise, or research workflows.</p>
+              <div class="track-meta">Focus: Tool-Use · Multi-Agent Systems · Automation</div>
+            </div>
+            <div class="track-foot"><span>View Track Details</span><span class="track-arrow" aria-hidden="true">→</span></div>
+          </button>
+
+          <button type="button" class="glass-card track-card reveal delay-2" data-track-card="cyber-security" aria-label="View details for Cyber Security track">
+            <div>
+              <div class="track-head">
+                <span class="track-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z" />
+                    <path d="m9.5 12 1.8 1.8L15 10" />
+                  </svg>
+                </span>
+                <span class="track-num">Track 03</span>
+              </div>
+              <h3 class="track-title">Cyber Security</h3>
+              <p class="track-desc">Strengthen digital trust with threat detection, phishing defense, privacy-preserving verification, and secure software auditing tools.</p>
+              <div class="track-meta">Focus: Threat Detection · Zero Trust · Privacy Engineering</div>
+            </div>
+            <div class="track-foot"><span>View Track Details</span><span class="track-arrow" aria-hidden="true">→</span></div>
+          </button>
+
+          <button type="button" class="glass-card track-card reveal delay-3" data-track-card="open-innovation" aria-label="View details for Open Innovation track">
+            <div>
+              <div class="track-head">
+                <span class="track-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+                    <circle cx="12" cy="12" r="5" />
+                  </svg>
+                </span>
+                <span class="track-num">Track 04</span>
+              </div>
+              <h3 class="track-title">Open Innovation</h3>
+              <p class="track-desc">Bring bold original ideas across fintech, sustainability, education, smart campuses, or developer tools that go beyond a single track.</p>
+              <div class="track-meta">Focus: EdTech · Sustainability · Developer Tooling</div>
+            </div>
+            <div class="track-foot"><span>View Track Details</span><span class="track-arrow" aria-hidden="true">→</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Schedule & Key Milestones (19–20 Feb 2027) -->
+    <section id="schedule" class="section-divider">
+      <div class="container">
+        <div class="schedule-top reveal">
+          <div class="section-header">
+            <div class="section-index">04 · SCHEDULE</div>
+            <h2 class="section-title">24-hour sprint &amp; evaluation schedule</h2>
+            <p class="section-desc">19–20 February 2027. Switch between Day 1, Overnight &amp; Day 2, Key Milestones, or view the full run of show.</p>
+          </div>
+
+          <div class="schedule-tabs" id="scheduleTabs" role="tablist" aria-label="Schedule view selector">
+            <button type="button" class="schedule-tab-btn active" role="tab" aria-selected="true" data-schedule="day1">Day 1</button>
+            <button type="button" class="schedule-tab-btn" role="tab" aria-selected="false" data-schedule="day2">Day 2</button>
+            <button type="button" class="schedule-tab-btn" role="tab" aria-selected="false" data-schedule="milestones">Milestones</button>
+            <button type="button" class="schedule-tab-btn" role="tab" aria-selected="false" data-schedule="all">View All</button>
+          </div>
+        </div>
+
+        <!-- DAY 1 -->
+        <div class="schedule-block active" id="blockDay1" role="tabpanel" aria-label="Day 1 Schedule">
+          <h3 class="schedule-block-title">DAY 1 — 19 FEBRUARY 2027</h3>
+          <div class="timeline-wrap">
+            <div class="timeline-rail" aria-hidden="true"><div class="timeline-rail-fill" data-rail="day1"></div></div>
+            <ul class="timeline-list">
+              <li class="timeline-item highlight"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">9:00 – 10:00 AM</span><div class="timeline-heading">Inauguration Ceremony</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">10:00 AM – 1:00 PM</span><div class="timeline-heading">Sprint 1 &amp; Evaluation 1</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">1:00 – 1:50 PM</span><div class="timeline-heading">Lunch Break</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">1:50 – 4:00 PM</span><div class="timeline-heading">Sprint 2</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">4:00 – 4:30 PM</span><div class="timeline-heading">Break</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">4:30 – 8:00 PM</span><div class="timeline-heading">Sprint 3 &amp; Evaluation 2</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">8:00 – 9:30 PM</span><div class="timeline-heading">Dinner</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">9:30 PM – 12:00 AM</span><div class="timeline-heading">Sprint 3 (Continued)</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- OVERNIGHT & DAY 2 -->
+        <div class="schedule-block" id="blockDay2" role="tabpanel" aria-label="Overnight and Day 2 Schedule">
+          <h3 class="schedule-block-title">OVERNIGHT &amp; DAY 2 — 20 FEBRUARY 2027</h3>
+          <div class="timeline-wrap">
+            <div class="timeline-rail" aria-hidden="true"><div class="timeline-rail-fill" data-rail="day2"></div></div>
+            <ul class="timeline-list">
+              <li class="timeline-item highlight"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">12:00 – 1:30 AM</span><div class="timeline-heading">Campfire &amp; Fun Activities</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">1:30 – 5:00 AM</span><div class="timeline-heading">Sprint 4 &amp; Evaluation 3</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">5:00 – 6:00 AM</span><div class="timeline-heading">Fresh-up Break</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">6:00 – 7:30 AM</span><div class="timeline-heading">Sprint 4 (Continued)</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">7:30 – 8:00 AM</span><div class="timeline-heading">Breakfast</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">8:00 – 9:30 AM</span><div class="timeline-heading">Sprint 4 (Final Development)</div></li>
+              <li class="timeline-item highlight"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">9:30 – 10:00 AM</span><div class="timeline-heading">Final Testing, Submission Preparation &amp; Coding Freeze</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">10:00 – 10:15 AM</span><div class="timeline-heading">Shortlisted Teams Announcement</div></li>
+              <li class="timeline-item highlight"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">10:15 – 11:15 AM</span><div class="timeline-heading">Final Validation &amp; Jury Evaluation</div></li>
+              <li class="timeline-item"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">11:15 – 11:30 AM</span><div class="timeline-heading">Jury Deliberation &amp; Result Finalization</div></li>
+              <li class="timeline-item highlight"><span class="timeline-node" aria-hidden="true"></span><span class="timeline-time">11:30 AM – 12:00 PM</span><div class="timeline-heading">Valedictory Ceremony &amp; Prize Distribution</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- KEY MILESTONES -->
+        <div class="schedule-block" id="blockMilestones" role="tabpanel" aria-label="Key Milestones">
+          <h3 class="schedule-block-title">KEY MILESTONES</h3>
+          <div class="milestones-grid">
+            <div class="glass-card milestone-card"><span class="milestone-time">9:00 AM · Day 1</span><h4 class="milestone-title">Event begins</h4></div>
+            <div class="glass-card milestone-card"><span class="milestone-time">12:00 AM</span><h4 class="milestone-title">Overnight activities</h4></div>
+            <div class="glass-card milestone-card"><span class="milestone-time">10:00 AM · Day 2</span><h4 class="milestone-title">Coding freeze – strict deadline</h4></div>
+            <div class="glass-card milestone-card"><span class="milestone-time">10:15 AM · Day 2</span><h4 class="milestone-title">Final jury evaluation</h4></div>
+            <div class="glass-card milestone-card"><span class="milestone-time">12:00 PM · Day 2</span><h4 class="milestone-title">Hackathon concludes</h4></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Organizing Team Directory (STRICT ORDER) -->
+    <section id="organizers" class="section-divider">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">05 · ORGANIZERS</div>
+          <h2 class="section-title">Organizing team &amp; leadership</h2>
+          <p class="section-desc">Direct contacts for student coordinators alongside Clustrix leadership, faculty mentors, and SPEC authorities.</p>
+        </div>
+
+        <div class="team-groups">
+          <!-- 1. Student Coordinators -->
+          <div class="reveal">
+            <h3 class="team-group-title">01 · STUDENT COORDINATORS</h3>
+            <div class="team-grid cols-2">
+              <div class="glass-card person-card lead">
+                <span class="person-monogram" aria-hidden="true">MR</span>
+                <div class="person-info">
+                  <div class="person-name">M. Rohit</div>
+                  <div class="person-role">Student Coordinator</div>
+                  <a href="tel:+919963686126" class="person-phone">9963686126</a>
+                </div>
+              </div>
+              <div class="glass-card person-card lead">
+                <span class="person-monogram" aria-hidden="true">PR</span>
+                <div class="person-info">
+                  <div class="person-name">P. Rishitha</div>
+                  <div class="person-role">Student Coordinator</div>
+                  <a href="tel:+919391249472" class="person-phone">9391249472</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Clustrix Club Leads -->
+          <div class="reveal delay-1">
+            <h3 class="team-group-title">02 · CLUSTRIX CLUB LEADS</h3>
+            <div class="team-grid cols-2">
+              <div class="glass-card person-card lead">
+                <span class="person-monogram" aria-hidden="true">LB</span>
+                <div class="person-info">
+                  <div class="person-name">R. Laxmi Bhargavi</div>
+                  <div class="person-role">President</div>
+                </div>
+              </div>
+              <div class="glass-card person-card lead">
+                <span class="person-monogram" aria-hidden="true">MR</span>
+                <div class="person-info">
+                  <div class="person-name">M. Ram</div>
+                  <div class="person-role">Vice President</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Faculty Coordinators -->
+          <div class="reveal delay-1">
+            <h3 class="team-group-title">03 · FACULTY COORDINATORS</h3>
+            <div class="team-grid cols-2">
+              <div class="glass-card person-card">
+                <span class="person-monogram" aria-hidden="true">SS</span>
+                <div class="person-info">
+                  <div class="person-name">Mrs. Subhani Shaik</div>
+                  <div class="person-role">Faculty Coordinator</div>
+                </div>
+              </div>
+              <div class="glass-card person-card">
+                <span class="person-monogram" aria-hidden="true">LS</span>
+                <div class="person-info">
+                  <div class="person-name">Mr. L. Surender</div>
+                  <div class="person-role">Faculty Coordinator</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. SPEC Authorities -->
+          <div class="reveal delay-2">
+            <h3 class="team-group-title">04 · SPEC AUTHORITIES</h3>
+            <div class="team-grid">
+              <div class="glass-card person-card lead">
+                <span class="person-monogram" aria-hidden="true">KV</span>
+                <div class="person-info">
+                  <div class="person-name">Dr. K. Venkata Rao</div>
+                  <div class="person-role">Principal</div>
+                </div>
+              </div>
+              <div class="glass-card person-card lead">
+                <span class="person-monogram" aria-hidden="true">EM</span>
+                <div class="person-info">
+                  <div class="person-name">Dr. E. Madhusudhana Reddy</div>
+                  <div class="person-role">Dean, CSE Allied</div>
+                </div>
+              </div>
+              <div class="glass-card person-card lead">
+                <span class="person-monogram" aria-hidden="true">PS</span>
+                <div class="person-info">
+                  <div class="person-name">Dr. P. Sruthi</div>
+                  <div class="person-role">HOD, CSD</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ Accordion -->
+    <section id="faq" class="section-divider">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="section-index">06 · FAQ</div>
+          <h2 class="section-title">Frequently asked questions</h2>
+          <p class="section-desc">Key rules on team size, the 70-team cap, ₹60,000 prize pool, Onyx Edutech collaboration, 19–20 Feb schedule, QR check-in, and data privacy.</p>
+        </div>
+
+        <div class="faq-list reveal" id="faqList">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>What is the required team size?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap"><div class="faq-answer-inner">
+              <p class="faq-answer">Every team must have <strong>3 or 4 members</strong>. Smaller or larger teams are not permitted, and each student may belong to only one team.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How many teams can participate?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap"><div class="faq-answer-inner">
+              <p class="faq-answer">HACKTRIX 2K27 is capped at <strong>70 teams</strong> nationwide. All team registrations are submitted privately and stored exclusively in the organizers’ restricted sheet—no public viewer or responder can access other teams’ data.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What is the prize pool and Onyx Edutech collaboration?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap"><div class="faq-answer-inner">
+              <p class="faq-answer">The total prize pool is <strong>₹60,000</strong>, alongside winner certificates, trophies, and partner perks from <strong>Onyx Edutech</strong> (official collaboration partner with Clustrix, CSE – Data Science at SPEC). Tier-wise prize breakdown will be announced ahead of kickoff.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How is the 19–20 February 2027 24-hour schedule structured?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap"><div class="faq-answer-inner">
+              <p class="faq-answer">Day 1 begins at <strong>9:00 AM</strong> with inauguration followed by Sprints 1–3 and Evaluations 1–2, plus meals and breaks. Overnight features <strong>Campfire &amp; Fun Activities (12:00 – 1:30 AM)</strong> before Sprint 4 &amp; Evaluation 3. Coding strictly freezes at <strong>10:00 AM on Day 2</strong>, concluding with prize distribution at <strong>12:00 PM</strong>.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How does payment proof upload work?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap"><div class="faq-answer-inner">
+              <p class="faq-answer">Inside the registration modal, scan the official payment QR slot (<strong>₹399 per participant</strong>), enter your <strong>Transaction / UTR ID</strong>, and attach your payment screenshot or PDF receipt (up to 5 MB). Static webhooks store file metadata and filename only—for hosting full images, link a Google Drive or cloud storage uploader.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How does Team Entry QR check-in work?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap"><div class="faq-answer-inner">
+              <p class="faq-answer">After submitting registration, you immediately receive a unique <strong>Team ID</strong> (e.g., <code>HTX2K27-XXXX</code>) and scannable <strong>Team Entry QR Code</strong> encoding your roster, track, and UTR. Download the QR PNG or print your pass and present it with valid college IDs at check-in.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Banner -->
+    <section class="section-divider" style="padding-top: 72px; padding-bottom: 84px;">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2>Ready for 24 hours at HACKTRIX 2K27?</h2>
+          <p>Limited to 70 teams of 3–4 members. Pick your track, attach your payment proof, and generate your unique Team Entry QR pass instantly.</p>
+          <div class="cta-live-counter" id="ctaLiveCounter" aria-live="polite">
+            <div class="cta-live-top">
+              <span class="cta-live-label">Live Registration Count</span>
+              <span class="cta-live-num" id="ctaLiveCount">0 / 70</span>
+            </div>
+            <div class="slot-meter" role="progressbar" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0" id="ctaMeterBar">
+              <div class="slot-meter-fill" id="ctaMeterFill"></div>
+            </div>
+            <div class="cta-live-meta">
+              <span id="ctaSlotsRemaining">70 slots remaining</span>
+              <span class="cta-live-source" id="ctaLiveSource">This browser</span>
+            </div>
+          </div>
+          <div class="cta-btn-group">
+            <button type="button" class="btn btn-primary btn-lg" data-open-register>Register Team</button>
+            <a href="#tracks" class="btn btn-ghost btn-lg">Explore Tracks</a>
+          </div>
+          <p class="organizer-bar">
+            Only the total registration count is shared publicly. Individual team records remain restricted to HACKTRIX 2K27 organizers.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer with Clustrix & SPEC Logos -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logos">
+            <div class="footer-logo-slot">
+              <img
+                id="clustrixLogoImg"
+                class="clustrix-logo-invert"
+                alt="Clustrix Logo"
+                src="/assets/aistudio/Your_paragraph_text_20261222_132947_0000_97fd1493.png"
+                onerror="this.onerror=null;this.classList.remove('clustrix-logo-invert');this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230c1420%22/%3E%3Ctext x=%2232%22 y=%2238%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2222%22%3ECX%3C/text%3E%3C/svg%3E';"
+              />
+              <div class="footer-logo-label"><strong>Clustrix</strong><span>CSE – Data Science</span></div>
+            </div>
+
+            <!-- =================================================================
+                 SPEC OFFICIAL CREST LOGO:
+                 Replace the src below with the official SPEC crest image
+                 (e.g., src="spec-logo.png" or a base64 PNG data URI).
+                 The onerror attribute keeps a crisp inline SVG fallback active.
+                 ================================================================= -->
+            <div class="footer-logo-slot">
+              <img
+                id="specLogoImg"
+                alt="St. Peter's Engineering College Logo"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1420'/%3E%3Cpath d='M32 8L50 15V31C50 43.5 42.2 51.4 32 56C21.8 51.4 14 43.5 14 31V15L32 8Z' fill='rgba(232,196,104,0.12)' stroke='%23e8c468' stroke-width='2.8'/%3E%3Ctext x='32' y='35' text-anchor='middle' fill='%23f3f5f9' font-family='sans-serif' font-weight='700' font-size='13' letter-spacing='1'%3ESPEC%3C/text%3E%3C/svg%3E"
+                onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230c1420%22/%3E%3Ctext x=%2232%22 y=%2238%22 text-anchor=%22middle%22 fill=%22%23e8c468%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2216%22%3ESPEC%3C/text%3E%3C/svg%3E';"
+              />
+              <div class="footer-logo-label"><strong>SPEC</strong><span>Maisammaguda</span></div>
+            </div>
+          </div>
+
+          <p class="footer-copy">
+            <strong>HACKTRIX 2K27</strong> — A 24-hour national-level offline hackathon hosted by <strong>Clustrix</strong> (Dept. of CSE – Data Science) at St. Peter’s Engineering College, in official collaboration with <strong>Onyx Edutech</strong>.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">QUICK LINKS</h3>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#prizes">Prizes</a></li>
+            <li><a href="#tracks">Tracks</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#organizers">Organizers</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">VENUE &amp; DATES</h3>
+          <p class="footer-venue">
+            <strong>St. Peter’s Engineering College (SPEC)</strong><br />
+            Maisammaguda, Hyderabad, Telangana<br />
+            19–20 February 2027 · 24-Hour Offline
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2027 HACKTRIX 2K27 · Clustrix × Onyx Edutech · St. Peter’s Engineering College.</span>
+        <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Scroll back to top">
+          <span>Back to Top</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Track Details Modal -->
+  <div class="modal-backdrop" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="trackModalTitle" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="trackModalTitle">Track Details</h2>
+          <p class="modal-subtitle" id="trackModalSubtitle">HACKTRIX 2K27 Problem Track</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="trackModal" aria-label="Close track details modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="track-detail-lead" id="trackModalDesc"></p>
+        <div class="detail-block">
+          <h3 class="detail-label">PROBLEM STATEMENT FOCUS AREAS</h3>
+          <ul class="detail-list" id="trackModalFocus"></ul>
+        </div>
+        <div class="detail-block">
+          <h3 class="detail-label">SUGGESTED TECH STACK</h3>
+          <div class="stack-prose" id="trackModalStack"></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" id="trackRegisterBtn">Register for this Track</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Registration Modal + Payment QR & Proof + Unique Team Entry QR Pass -->
+  <div class="modal-backdrop" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="registerModalTitle">Register Your Team</h2>
+          <p class="modal-subtitle" id="registerModalSubtitle">HACKTRIX 2K27 · 19–20 Feb 2027 · 3–4 Members · Max 70 Teams</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="registerModal" aria-label="Close registration modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Form View -->
+        <form id="registrationForm" novalidate>
+          <div class="slot-status-bar" id="slotStatusBar">
+            <div class="slot-status-top">
+              <div>
+                <div>Registered Teams: <span class="slot-count-mono" id="modalSlotCount">0 / 70</span></div>
+                <div class="slot-note" id="modalSlotNote">70 slots remaining · Private organizer-only sheet.</div>
+              </div>
+              <div class="slot-status-actions">
+                <button type="button" class="slot-refresh-btn" id="refreshCountBtn" aria-label="Refresh live registration count">Refresh</button>
+                <span class="privacy-badge">Private Sheet</span>
+              </div>
+            </div>
+            <div class="slot-meter" role="progressbar" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0" id="modalMeterBar">
+              <div class="slot-meter-fill" id="modalMeterFill"></div>
+            </div>
+            <div class="slot-status-top" style="font-size:0.72rem;color:var(--text-muted);">
+              <span class="slot-remaining-mono" id="modalSlotsRemaining">70 slots remaining</span>
+              <span id="modalLiveSource">Local count (configure /exec URL for global live sync)</span>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field full" data-field="teamName">
+              <label class="form-label" for="teamName">Team Name</label>
+              <input type="text" id="teamName" name="teamName" class="form-input" placeholder="e.g., DataForge Squad" autocomplete="organization" required />
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field" data-field="leaderName">
+              <label class="form-label" for="leaderName">Team Leader Name (Member 1)</label>
+              <input type="text" id="leaderName" name="leaderName" class="form-input" placeholder="Full name" autocomplete="name" required />
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field" data-field="email">
+              <label class="form-label" for="email">Email Address</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="leader@college.edu" autocomplete="email" required />
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field" data-field="phone">
+              <label class="form-label" for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="10-digit mobile number" inputmode="tel" autocomplete="tel" required />
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field" data-field="teamSize">
+              <label class="form-label" for="teamSize">Team Size (3–4 Members)</label>
+              <select id="teamSize" name="teamSize" class="form-select" required>
+                <option value="3" selected>3 Members</option>
+                <option value="4">4 Members</option>
+              </select>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field full" data-field="track">
+              <label class="form-label" for="trackSelect">Selected Track</label>
+              <select id="trackSelect" name="track" class="form-select" required>
+                <option value="">Choose a track</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="AI Agents">AI Agents</option>
+                <option value="Cyber Security">Cyber Security</option>
+                <option value="Open Innovation">Open Innovation</option>
+              </select>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="members-box" id="membersBox">
+              <div class="members-heading">TEAM MEMBER NAMES</div>
+              <div class="form-field" data-field="member2" id="member2Wrap">
+                <label class="form-label" for="member2">Member 2 Name</label>
+                <input type="text" id="member2" name="member2" class="form-input" placeholder="Full name" required />
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field" data-field="member3" id="member3Wrap">
+                <label class="form-label" for="member3">Member 3 Name</label>
+                <input type="text" id="member3" name="member3" class="form-input" placeholder="Full name" required />
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field full" data-field="member4" id="member4Wrap" style="display:none;">
+                <label class="form-label" for="member4">Member 4 Name</label>
+                <input type="text" id="member4" name="member4" class="form-input" placeholder="Full name" />
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <!-- Payment QR & Proof Box -->
+            <div class="payment-box" aria-label="Official payment QR and proof upload">
+              <div class="payment-qr-col">
+                <div class="payment-qr-slot" id="paymentQrSlot">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                    <path d="M14 14h3v3h-3zM20 14v3M14 20h7" />
+                  </svg>
+                  <span style="font-size:0.76rem;color:var(--text);">Official Payment QR</span>
+                  <span style="font-size:0.68rem;color:var(--text-muted);">Set PAYMENT_QR_IMAGE_SRC</span>
+                </div>
+                <span class="payment-qr-caption">Scan to pay registration fee</span>
+              </div>
+
+              <div class="payment-proof-col">
+                <div class="payment-box-title">PAYMENT QR &amp; PROOF</div>
+
+                <div class="fee-inline" aria-live="polite">
+                  <span id="feeFormula">₹399 × 3 members</span>
+                  <strong id="feeTotalDisplay">₹1,197</strong>
+                </div>
+
+                <div class="form-field" data-field="utr">
+                  <label class="form-label" for="utrInput">Transaction / UTR ID</label>
+                  <input type="text" id="utrInput" name="utr" class="form-input" placeholder="e.g., 432198765432" autocomplete="off" />
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field" data-field="proof">
+                  <label class="form-label" for="paymentProofInput">Attach Payment Screenshot / QR Proof</label>
+                  <div class="dropzone" id="proofDropzone">
+                    <input type="file" id="paymentProofInput" accept="image/*,.pdf" aria-label="Attach payment screenshot or PDF proof" />
+                    <div class="dropzone-label">Click or drop screenshot / PDF receipt</div>
+                    <div class="dropzone-hint">Accepts images or PDF · Max 5 MB</div>
+                  </div>
+                  <div class="proof-preview" id="proofPreview" hidden></div>
+                  <span class="field-error" id="proofError" aria-live="polite"></span>
+                </div>
+
+                <p class="proof-note">
+                  Static webhooks record file metadata/filename only; full image binaries require uploading to Google Drive or cloud storage.
+                </p>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg btn-full" id="submitRegBtn">
+                Submit Registration &amp; Generate Team QR Pass
+              </button>
+              <p class="form-disclaimer" id="formCapNote">
+                One-way private submission. Only authorized HACKTRIX 2K27 organizers can view the restricted registration spreadsheet.
+              </p>
+              <div class="toast-inline" id="modalToast" aria-live="polite"></div>
+            </div>
+          </div>
+        </form>
+
+        <!-- Success Confirmation & Unique Team Entry QR Pass -->
+        <div class="success-view" id="registrationSuccess" hidden>
+          <div class="success-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+          </div>
+          <h3 class="success-title">Registration Confirmed</h3>
+          <p class="success-desc">Your unique Team ID and scannable Entry QR Pass are ready. Download the QR PNG or print your pass for check-in on 19 February 2027.</p>
+          <div class="webhook-note" id="webhookStatusNote" aria-live="polite"></div>
+
+          <div class="pass-card" id="printablePass">
+            <div class="pass-top">
+              <span class="pass-event">HACKTRIX 2K27 · TEAM ENTRY PASS</span>
+              <span class="pass-id" id="generatedRegId">HTX2K27-0000</span>
+            </div>
+            <div class="pass-body">
+              <div class="qr-frame" id="qrContainer" aria-label="Unique team entry QR code"></div>
+              <div class="pass-details">
+                <div class="pass-row"><span>Team</span><span id="sumTeamName">—</span></div>
+                <div class="pass-row"><span>Leader</span><span id="sumLeader">—</span></div>
+                <div class="pass-row"><span>Phone</span><span id="sumPhone">—</span></div>
+                <div class="pass-row"><span>Track</span><span id="sumTrack">—</span></div>
+                <div class="pass-row"><span>Size</span><span id="sumSize">—</span></div>
+                <div class="pass-row"><span>Fee</span><span id="sumFee">—</span></div>
+                <div class="pass-row"><span>UTR / Ref</span><span id="sumUtr">—</span></div>
+                <div class="pass-row"><span>Proof</span><span id="sumProof">—</span></div>
+                <div class="pass-row"><span>Members</span><span id="sumMembers">—</span></div>
+              </div>
+            </div>
+            <div class="pass-foot">
+              19–20 February 2027 · St. Peter’s Engineering College (SPEC), Maisammaguda · Clustrix × Onyx Edutech
+            </div>
+          </div>
+
+          <div class="success-actions">
+            <button type="button" class="btn btn-accent" id="downloadQrBtn">Download QR PNG</button>
+            <button type="button" class="btn btn-primary" id="printPassBtn">Print Pass View</button>
+            <button type="button" class="btn btn-ghost" id="copyIdBtn">Copy Team ID</button>
+          </div>
+
+          <div class="success-secondary">
+            <button type="button" class="btn btn-ghost btn-sm" id="registerAnotherBtn">Register Another Team</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-close-modal="registerModal">Done</button>
+          </div>
+          <div class="toast-inline" id="successToast" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // PRIVACY SETUP (Organizer Only):
+    // Keep the linked Google Sheet set to "Restricted" (only organizers granted access).
+    // Deploy your Google Apps Script as a Web App (Execute as: "Me", Who has access: "Anyone"):
+    //   - doPost(e): appends registration row to the restricted sheet.
+    //   - doGet():   returns COUNT ONLY so viewers never see participant rows or sheet access:
+    //                function doGet() {
+    //                  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    //                  var count = Math.max(0, sheet.getLastRow() - 1);
+    //                  return ContentService
+    //                    .createTextOutput(JSON.stringify({ count: count, maxTeams: 70 }))
+    //                    .setMimeType(ContentService.MimeType.JSON);
+    //                }
+    const REGISTRATION_WEBHOOK_URL = "PASTE_DEPLOYED_WEB_APP_EXEC_URL_HERE";
+    const CLUSTRIX_BG_IMAGE_SRC = "/assets/aistudio/Your_paragraph_text_20261222_132947_0000_97fd1493.png";
+    const PAYMENT_QR_IMAGE_SRC = "PASTE_PAYMENT_QR_IMAGE_URL_HERE";
+
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "hacktrix_2k27_team_ids";
+      const MAX_TEAMS = 70;
+      const FEE_PER_PARTICIPANT = 399;
+      const MAX_PROOF_BYTES = 5 * 1024 * 1024;
+      const EVENT_NAME = "HACKTRIX 2K27";
+      const TARGET_TIME = new Date("2027-02-19T09:00:00+05:30").getTime();
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ----------------------------------------------------------------
+         0. Hydrate Configurable Clustrix Background & Payment QR Images
+         ---------------------------------------------------------------- */
+      function isConfiguredImageSrc(val) {
+        return typeof val === "string" && val.trim().length > 0 && !val.startsWith("PASTE_");
+      }
+
+      if (isConfiguredImageSrc(CLUSTRIX_BG_IMAGE_SRC)) {
+        const bgImg = document.getElementById("clustrixBgImg");
+        const footerLogo = document.getElementById("clustrixLogoImg");
+        if (bgImg && bgImg.getAttribute("src") !== CLUSTRIX_BG_IMAGE_SRC) {
+          bgImg.src = CLUSTRIX_BG_IMAGE_SRC;
+        }
+        if (footerLogo && footerLogo.getAttribute("src") !== CLUSTRIX_BG_IMAGE_SRC) {
+          footerLogo.src = CLUSTRIX_BG_IMAGE_SRC;
+        }
+      }
+
+      if (isConfiguredImageSrc(PAYMENT_QR_IMAGE_SRC)) {
+        const slot = document.getElementById("paymentQrSlot");
+        const placeholderMarkup = slot.innerHTML;
+        const img = document.createElement("img");
+        img.alt = "Official HACKTRIX 2K27 Payment QR Code";
+        img.onerror = () => { slot.innerHTML = placeholderMarkup; };
+        img.src = PAYMENT_QR_IMAGE_SRC;
+        slot.innerHTML = "";
+        slot.style.borderStyle = "solid";
+        slot.style.padding = "4px";
+        slot.appendChild(img);
+      }
+
+      /* ----------------------------------------------------------------
+         Track Details Data
+         ---------------------------------------------------------------- */
+      const TRACK_DATA = {
+        "healthcare": {
+          title: "Healthcare",
+          subtitle: "Track 01 · Diagnostics, Access & Patient Care",
+          description: "Design practical software or hardware-software prototypes that reduce delays in triage, improve chronic care adherence, or make reliable health guidance accessible to underserved communities.",
+          focus: [
+            "Smart triage, symptom intake, and appointment prioritization workflows",
+            "Rural telehealth platforms optimized for low-bandwidth environments",
+            "Medication adherence tracking and caregiver alerting dashboards",
+            "Medical imaging / report summarization with explainable indicators",
+            "Hospital resource coordination and emergency response tooling"
+          ],
+          stack: "Python · FastAPI · PyTorch · TensorFlow · React / Next.js · PostgreSQL · FHIR APIs · Flutter"
+        },
+        "ai-agents": {
+          title: "AI Agents",
+          subtitle: "Track 02 · Autonomous Workflows & Tool Use",
+          description: "Build reliable agentic applications capable of breaking down goals, invoking structured tools or APIs, validating their outputs, and collaborating across multi-step tasks.",
+          focus: [
+            "Autonomous campus study, lab scheduling, or grading support agents",
+            "Multi-agent research assistants with citation verification and synthesis",
+            "Developer ops agents for automated debugging, PR triage, and test generation",
+            "Workflow orchestration agents with human-in-the-loop review checkpoints",
+            "Evaluation harnesses measuring agent safety, latency, and accuracy"
+          ],
+          stack: "Python · TypeScript · Node.js · LangGraph / CrewAI · Function Calling APIs · Vector DBs · Docker"
+        },
+        "cyber-security": {
+          title: "Cyber Security",
+          subtitle: "Track 03 · Resilience, Trust & Defense",
+          description: "Engineer defensive security solutions that help students, developers, and organizations detect threats early, harden infrastructure, and protect sensitive user data.",
+          focus: [
+            "Real-time phishing, spoofed domain, and social-engineering detection",
+            "Automated static and dependency vulnerability scanning for repositories",
+            "Anomaly detection in network logs, API traffic, or authentication flows",
+            "Privacy-preserving credential verification and zero-trust access helpers",
+            "Incident response playbooks and security posture dashboards"
+          ],
+          stack: "Go · Python · Rust · Wireshark / Zeek · OWASP Tools · OpenSSL · SIEM Pipelines · WebAuthn"
+        },
+        "open-innovation": {
+          title: "Open Innovation",
+          subtitle: "Track 04 · Original Ideas Beyond Fixed Boundaries",
+          description: "Have a compelling problem statement spanning multiple domains? This track welcomes high-impact prototypes across education, climate, fintech, smart campuses, and productivity.",
+          focus: [
+            "Smart campus energy monitoring, transit tracking, or lab utilization tools",
+            "Interactive EdTech platforms built for collaborative peer learning",
+            "Personal finance, micro-budgeting, and transparent expense tools",
+            "Accessibility utilities supporting diverse physical and learning needs",
+            "Developer productivity tools and open-source workflow improvements"
+          ],
+          stack: "React · Vue · Node.js · Go · Python · Flutter · IoT / MQTT · Cloud APIs"
+        }
+      };
+
+      /* ----------------------------------------------------------------
+         1. Live Registration Count (Count-Only, Zero PII Exposed)
+         ---------------------------------------------------------------- */
+      let liveCountState = { count: null, maxTeams: MAX_TEAMS, isLive: false, syncing: false };
+
+      function isWebhookConfigured() {
+        return typeof REGISTRATION_WEBHOOK_URL === "string" &&
+          REGISTRATION_WEBHOOK_URL.startsWith("https://script.google.com/macros/s/");
+      }
+
+      function getRegistrations() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveRegistrations(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function getActiveCount() {
+        const localCount = getRegistrations().length;
+        if (liveCountState.isLive && typeof liveCountState.count === "number") {
+          return liveCountState.count;
+        }
+        return localCount;
+      }
+
+      function refreshSlotUI() {
+        const maxTeams = liveCountState.maxTeams || MAX_TEAMS;
+        const count = Math.max(0, Math.min(maxTeams, getActiveCount()));
+        const remaining = Math.max(0, maxTeams - count);
+        const pct = Math.min(100, Math.round((count / maxTeams) * 100));
+        const isFull = count >= maxTeams;
+
+        const sourceLabel = liveCountState.isLive
+          ? "Live global count"
+          : (isWebhookConfigured() ? "Local fallback (sync pending)" : "This browser only");
+        const modalSourceLabel = liveCountState.syncing
+          ? "Refreshing live count…"
+          : (liveCountState.isLive
+            ? "Live count synced from organizer endpoint (count only)"
+            : (isWebhookConfigured()
+              ? "Waiting for count-only endpoint response"
+              : "Local count · set count-only /exec URL for live sync"));
+        const remainingText = isFull
+          ? "All slots filled"
+          : `${remaining} slot${remaining === 1 ? "" : "s"} remaining`;
+
+        // Update closing CTA banner live counter
+        const ctaCounter = document.getElementById("ctaLiveCounter");
+        const ctaCount = document.getElementById("ctaLiveCount");
+        const ctaRem = document.getElementById("ctaSlotsRemaining");
+        const ctaSource = document.getElementById("ctaLiveSource");
+        const ctaBar = document.getElementById("ctaMeterBar");
+        const ctaFill = document.getElementById("ctaMeterFill");
+        if (ctaCounter) ctaCounter.classList.toggle("full", isFull);
+        if (ctaCount) ctaCount.textContent = `${count} / ${maxTeams}`;
+        if (ctaRem) ctaRem.textContent = remainingText;
+        if (ctaSource) ctaSource.textContent = sourceLabel;
+        if (ctaBar) {
+          ctaBar.setAttribute("aria-valuemax", String(maxTeams));
+          ctaBar.setAttribute("aria-valuenow", String(count));
+        }
+        if (ctaFill) ctaFill.style.width = `${pct}%`;
+
+        // Update Registration Modal live counter
+        const slotCount = document.getElementById("modalSlotCount");
+        const slotRem = document.getElementById("modalSlotsRemaining");
+        const slotSource = document.getElementById("modalLiveSource");
+        const modalBar = document.getElementById("modalMeterBar");
+        const modalFill = document.getElementById("modalMeterFill");
+        const slotBar = document.getElementById("slotStatusBar");
+        const slotNote = document.getElementById("modalSlotNote");
+        const submitBtn = document.getElementById("submitRegBtn");
+
+        if (slotCount) slotCount.textContent = `${count} / ${maxTeams}`;
+        if (slotRem) slotRem.textContent = remainingText;
+        if (slotSource) slotSource.textContent = modalSourceLabel;
+        if (modalBar) {
+          modalBar.setAttribute("aria-valuemax", String(maxTeams));
+          modalBar.setAttribute("aria-valuenow", String(count));
+        }
+        if (modalFill) modalFill.style.width = `${pct}%`;
+
+        if (slotBar && slotNote && submitBtn) {
+          slotBar.classList.toggle("full", isFull);
+          if (isFull) {
+            slotNote.textContent = `Registration cap (${maxTeams} / ${maxTeams}) reached. Contact student coordinators for waitlist inquiries.`;
+            submitBtn.disabled = true;
+            submitBtn.textContent = `Registrations Full (${maxTeams} / ${maxTeams})`;
+          } else {
+            slotNote.textContent = "Only total count is public. Team records stay strictly private in the organizer sheet.";
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit Registration & Generate Team QR Pass";
+          }
+        }
+      }
+
+      async function fetchLiveRegistrationCount() {
+        if (!isWebhookConfigured() || liveCountState.syncing) return;
+        liveCountState.syncing = true;
+        refreshSlotUI();
+        try {
+          const url = `${REGISTRATION_WEBHOOK_URL}?action=count&_t=${Date.now()}`;
+          const res = await fetch(url, { method: "GET", cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && typeof data.count === "number" && Number.isFinite(data.count) && data.count >= 0) {
+              liveCountState.count = Math.floor(data.count);
+              if (typeof data.maxTeams === "number" && data.maxTeams > 0) {
+                liveCountState.maxTeams = Math.floor(data.maxTeams);
+              }
+              liveCountState.isLive = true;
+            }
+          }
+        } catch (_) {
+          // Endpoint unavailable or not yet deployed with count-only doGet(); keep local fallback silently
+        } finally {
+          liveCountState.syncing = false;
+          refreshSlotUI();
+        }
+      }
+
+      const refreshCountBtn = document.getElementById("refreshCountBtn");
+      if (refreshCountBtn) {
+        refreshCountBtn.addEventListener("click", () => {
+          if (isWebhookConfigured()) {
+            fetchLiveRegistrationCount();
+          } else {
+            refreshSlotUI();
+          }
+        });
+      }
+
+      // Initial live count fetch & gentle background refresh while tab is visible
+      fetchLiveRegistrationCount();
+      setInterval(() => {
+        if (document.visibilityState === "visible" && isWebhookConfigured()) {
+          fetchLiveRegistrationCount();
+        }
+      }, 30000);
+
+      /* ----------------------------------------------------------------
+         2. 60fps Scroll Progress Bar, Sticky Header & Scrubbed Parallax
+         ---------------------------------------------------------------- */
+      const scrollFill = document.getElementById("scrollProgressFill");
+      const siteHeader = document.getElementById("siteHeader");
+      const heroGlow = document.getElementById("heroGlow");
+      const heroOrbit = document.getElementById("heroOrbit");
+      const clustrixBgParallax = document.getElementById("clustrixBgParallax");
+      const ambientGrid = document.getElementById("ambientGrid");
+
+      let scrollTicking = false;
+      function updateScrollEffects() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+
+        if (scrollFill) scrollFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+        if (siteHeader) siteHeader.classList.toggle("scrolled", scrollTop > 24);
+
+        if (!prefersReducedMotion) {
+          if (clustrixBgParallax) {
+            clustrixBgParallax.style.transform = `translate3d(0, ${Math.round(-progress * 110)}px, 0) scale(${(1 + progress * 0.08).toFixed(3)})`;
+          }
+          if (ambientGrid) {
+            ambientGrid.style.transform = `translate3d(0, ${Math.round(scrollTop * 0.05)}px, 0)`;
+          }
+          if (scrollTop < window.innerHeight * 1.45) {
+            if (heroGlow) heroGlow.style.transform = `translate3d(-50%, ${Math.round(scrollTop * 0.22)}px, 0)`;
+            if (heroOrbit) heroOrbit.style.transform = `translate3d(-50%, calc(-52% + ${Math.round(scrollTop * 0.13)}px), 0) rotate(${(scrollTop * 0.03).toFixed(2)}deg)`;
+          }
+        }
+        scrollTicking = false;
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(updateScrollEffects);
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollEffects();
+
+      /* ----------------------------------------------------------------
+         3. Staggered Scroll-Reveal Choreography (IO + Safety Fallback)
+         ---------------------------------------------------------------- */
+      const revealEls = Array.from(document.querySelectorAll(".reveal, .reveal-scale"));
+      const revealElement = (el) => el.classList.add("is-visible");
+
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        revealEls.forEach(revealElement);
+      } else {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              revealElement(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+        revealEls.forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+            revealElement(el);
+          } else {
+            revealObserver.observe(el);
+          }
+        });
+
+        // Fallback sweep during scroll so nothing gets stuck invisible
+        window.addEventListener("scroll", () => {
+          revealEls.forEach((el) => {
+            if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top < window.innerHeight * 1.04) {
+              revealElement(el);
+            }
+          });
+        }, { passive: true });
+
+        // Safety timeout ensuring any already-visible content renders even if IO stalls
+        setTimeout(() => {
+          revealEls.forEach((el) => {
+            if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top < window.innerHeight + 120) {
+              revealElement(el);
+            }
+          });
+        }, 1400);
+      }
+
+      /* ----------------------------------------------------------------
+         4. Active Nav Spy & Mobile Drawer
+         ---------------------------------------------------------------- */
+      const navSections = Array.from(document.querySelectorAll("main section[id]"));
+      const navLinks = Array.from(document.querySelectorAll("[data-section]"));
+
+      function updateActiveNav() {
+        const pivot = window.scrollY + 140;
+        let currentId = "";
+        navSections.forEach((sec) => { if (pivot >= sec.offsetTop) currentId = sec.id; });
+        navLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("data-section") === currentId));
+      }
+
+      window.addEventListener("scroll", updateActiveNav, { passive: true });
+      updateActiveNav();
+
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const hamburgerIcon = document.getElementById("hamburgerIcon");
+
+      function toggleMobileMenu(forceState) {
+        const isOpen = typeof forceState === "boolean" ? forceState : !mobileDrawer.classList.contains("open");
+        mobileDrawer.classList.toggle("open", isOpen);
+        mobileDrawer.setAttribute("aria-hidden", String(!isOpen));
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+        mobileMenuBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+        hamburgerIcon.innerHTML = isOpen
+          ? '<path d="M18 6 6 18M6 6l12 12" />'
+          : '<line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" />';
+      }
+
+      mobileMenuBtn.addEventListener("click", () => toggleMobileMenu());
+      mobileDrawer.querySelectorAll("a, button").forEach((el) => el.addEventListener("click", () => toggleMobileMenu(false)));
+      document.addEventListener("click", (e) => {
+        if (mobileDrawer.classList.contains("open") && !mobileDrawer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+          toggleMobileMenu(false);
+        }
+      });
+
+      /* ----------------------------------------------------------------
+         5. Live Countdown Timer (IST: Feb 19, 2027 09:00:00 AM +05:30)
+         ---------------------------------------------------------------- */
+      const cdDays = document.getElementById("cdDays");
+      const cdHours = document.getElementById("cdHours");
+      const cdMinutes = document.getElementById("cdMinutes");
+      const cdSeconds = document.getElementById("cdSeconds");
+      const countdownGrid = document.getElementById("countdownGrid");
+      const pad2 = (n) => String(n).padStart(2, "0");
+
+      function tickCountdown() {
+        const diff = TARGET_TIME - Date.now();
+        if (diff <= 0) {
+          if (countdownGrid) countdownGrid.innerHTML = '<div class="countdown-live-msg" style="grid-column: 1 / -1;">HACKTRIX 2K27 is Live at SPEC, Maisammaguda</div>';
+          clearInterval(countdownTimer);
+          return;
+        }
+        const total = Math.floor(diff / 1000);
+        const days = Math.floor(total / 86400);
+        const hours = Math.floor((total % 86400) / 3600);
+        const minutes = Math.floor((total % 3600) / 60);
+        const seconds = total % 60;
+        if (cdDays) cdDays.textContent = days >= 100 ? String(days) : pad2(days);
+        if (cdHours) cdHours.textContent = pad2(hours);
+        if (cdMinutes) cdMinutes.textContent = pad2(minutes);
+        if (cdSeconds) cdSeconds.textContent = pad2(seconds);
+      }
+
+      tickCountdown();
+      const countdownTimer = setInterval(tickCountdown, 1000);
+
+      /* ----------------------------------------------------------------
+         6. Animated Stat Counters
+         ---------------------------------------------------------------- */
+      const counterEls = Array.from(document.querySelectorAll("[data-count]"));
+      const statsGrid = document.getElementById("statsGrid");
+      let countersStarted = false;
+
+      function animateCounters() {
+        if (countersStarted) return;
+        countersStarted = true;
+        counterEls.forEach((el) => {
+          const target = Number(el.getAttribute("data-count")) || 0;
+          const prefix = el.getAttribute("data-prefix") || "";
+          const useComma = el.getAttribute("data-format") === "comma";
+          if (prefersReducedMotion) {
+            el.textContent = `${prefix}${useComma ? target.toLocaleString("en-IN") : target}`;
+            return;
+          }
+          const duration = 1200;
+          const start = performance.now();
+          function step(now) {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+            const val = Math.round(target * eased);
+            el.textContent = `${prefix}${useComma ? val.toLocaleString("en-IN") : val}`;
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      if (statsGrid && "IntersectionObserver" in window) {
+        const obs = new IntersectionObserver((entries, o) => {
+          if (entries.some((en) => en.isIntersecting)) { animateCounters(); o.disconnect(); }
+        }, { threshold: 0.2 });
+        obs.observe(statsGrid);
+      } else {
+        animateCounters();
+      }
+
+      /* ----------------------------------------------------------------
+         7. Tracks Filter Tabs & Modal
+         ---------------------------------------------------------------- */
+      const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+      const trackCards = Array.from(document.querySelectorAll("[data-track-card]"));
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.getAttribute("data-filter");
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          trackCards.forEach((card) => {
+            const show = filter === "all" || card.getAttribute("data-track-card") === filter;
+            card.classList.toggle("hidden-track", !show);
+            if (show) {
+              card.classList.remove("fade-in");
+              void card.offsetWidth;
+              card.classList.add("fade-in", "is-visible");
+            }
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------
+         8. Interactive Schedule Switcher
+         ---------------------------------------------------------------- */
+      const scheduleBtns = Array.from(document.querySelectorAll(".schedule-tab-btn"));
+      const blockDay1 = document.getElementById("blockDay1");
+      const blockDay2 = document.getElementById("blockDay2");
+      const blockMilestones = document.getElementById("blockMilestones");
+      const railDay1 = document.querySelector('[data-rail="day1"]');
+      const railDay2 = document.querySelector('[data-rail="day2"]');
+
+      function fillRail(rail) {
+        if (!rail) return;
+        rail.classList.remove("filled");
+        requestAnimationFrame(() => requestAnimationFrame(() => rail.classList.add("filled")));
+      }
+
+      scheduleBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-schedule");
+          scheduleBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          blockDay1.classList.toggle("active", mode === "day1" || mode === "all");
+          blockDay2.classList.toggle("active", mode === "day2" || mode === "all");
+          blockMilestones.classList.toggle("active", mode === "milestones" || mode === "all");
+          if (blockDay1.classList.contains("active")) fillRail(railDay1);
+          if (blockDay2.classList.contains("active")) fillRail(railDay2);
+        });
+      });
+
+      if (blockDay1 && "IntersectionObserver" in window) {
+        const railObs = new IntersectionObserver((entries, o) => {
+          if (entries.some((e) => e.isIntersecting)) { fillRail(railDay1); o.disconnect(); }
+        }, { threshold: 0.12 });
+        railObs.observe(blockDay1);
+      } else {
+        fillRail(railDay1);
+      }
+
+      /* ----------------------------------------------------------------
+         9. FAQ Accordion
+         ---------------------------------------------------------------- */
+      const faqTriggers = Array.from(document.querySelectorAll(".faq-trigger"));
+      faqTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.closest(".faq-item");
+          const willOpen = !item.classList.contains("open");
+          faqTriggers.forEach((other) => {
+            const otherItem = other.closest(".faq-item");
+            if (otherItem !== item) {
+              otherItem.classList.remove("open");
+              other.setAttribute("aria-expanded", "false");
+            }
+          });
+          item.classList.toggle("open", willOpen);
+          trigger.setAttribute("aria-expanded", String(willOpen));
+        });
+      });
+
+      /* ----------------------------------------------------------------
+         10. Modal Helpers
+         ---------------------------------------------------------------- */
+      let lastFocusedEl = null;
+
+      function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        lastFocusedEl = document.activeElement;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        const closeBtn = modal.querySelector(".modal-close");
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        if (!document.querySelector(".modal-backdrop.open")) document.body.classList.remove("modal-open");
+        if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
+      }
+
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal"))));
+      document.querySelectorAll(".modal-backdrop").forEach((bd) => bd.addEventListener("click", (e) => { if (e.target === bd) closeModal(bd.id); }));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (mobileDrawer.classList.contains("open")) toggleMobileMenu(false);
+          document.querySelectorAll(".modal-backdrop.open").forEach((m) => closeModal(m.id));
+        }
+      });
+
+      // Track Details Modal
+      let activeTrackTitle = "";
+      trackCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const data = TRACK_DATA[card.getAttribute("data-track-card")];
+          if (!data) return;
+          activeTrackTitle = data.title;
+          document.getElementById("trackModalTitle").textContent = data.title;
+          document.getElementById("trackModalSubtitle").textContent = data.subtitle;
+          document.getElementById("trackModalDesc").textContent = data.description;
+          document.getElementById("trackModalStack").textContent = data.stack;
+          const focusEl = document.getElementById("trackModalFocus");
+          focusEl.innerHTML = "";
+          data.focus.forEach((pt) => {
+            const li = document.createElement("li");
+            li.textContent = pt;
+            focusEl.appendChild(li);
+          });
+          openModal("trackModal");
+        });
+      });
+
+      document.getElementById("trackRegisterBtn").addEventListener("click", () => {
+        closeModal("trackModal");
+        const select = document.getElementById("trackSelect");
+        if (select && activeTrackTitle) { select.value = activeTrackTitle; validateField("track"); }
+        showFormView();
+        openModal("registerModal");
+      });
+
+      /* ----------------------------------------------------------------
+         11. Payment Screenshot / PDF Proof Dropzone & Preview
+         ---------------------------------------------------------------- */
+      const proofInput = document.getElementById("paymentProofInput");
+      const proofDropzone = document.getElementById("proofDropzone");
+      const proofPreview = document.getElementById("proofPreview");
+      const proofError = document.getElementById("proofError");
+      let attachedProof = null;
+      let proofPreviewUrl = "";
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function clearProof() {
+        attachedProof = null;
+        if (proofPreviewUrl) { URL.revokeObjectURL(proofPreviewUrl); proofPreviewUrl = ""; }
+        proofInput.value = "";
+        proofPreview.innerHTML = "";
+        proofPreview.hidden = true;
+        proofDropzone.hidden = false;
+        proofError.textContent = "";
+      }
+
+      function handleProofFile(file) {
+        proofError.textContent = "";
+        if (!file) return;
+
+        const isImage = file.type.startsWith("image/");
+        const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+        if (!isImage && !isPdf) {
+          proofError.textContent = "Please upload an image (PNG/JPG/WebP) or PDF file.";
+          proofInput.value = "";
+          return;
+        }
+
+        if (file.size > MAX_PROOF_BYTES) {
+          proofError.textContent = `File exceeds 5 MB limit (${formatBytes(file.size)}).`;
+          proofInput.value = "";
+          return;
+        }
+
+        if (proofPreviewUrl) { URL.revokeObjectURL(proofPreviewUrl); proofPreviewUrl = ""; }
+
+        attachedProof = {
+          name: file.name,
+          type: file.type || (isPdf ? "application/pdf" : "image/*"),
+          sizeBytes: file.size,
+          sizeLabel: formatBytes(file.size)
+        };
+
+        proofPreview.innerHTML = "";
+        if (isImage) {
+          proofPreviewUrl = URL.createObjectURL(file);
+          const thumb = document.createElement("img");
+          thumb.src = proofPreviewUrl;
+          thumb.alt = "Payment proof preview";
+          proofPreview.appendChild(thumb);
+        } else {
+          const badge = document.createElement("span");
+          badge.className = "proof-pdf-icon";
+          badge.textContent = "PDF";
+          proofPreview.appendChild(badge);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "proof-meta";
+        const nameEl = document.createElement("div");
+        nameEl.className = "proof-name";
+        nameEl.textContent = attachedProof.name;
+        const sizeEl = document.createElement("div");
+        sizeEl.className = "proof-size";
+        sizeEl.textContent = attachedProof.sizeLabel;
+        meta.append(nameEl, sizeEl);
+
+        const actions = document.createElement("div");
+        actions.className = "proof-actions";
+
+        const replaceBtn = document.createElement("button");
+        replaceBtn.type = "button";
+        replaceBtn.className = "btn btn-ghost btn-sm";
+        replaceBtn.textContent = "Replace";
+        replaceBtn.addEventListener("click", () => proofInput.click());
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "btn btn-ghost btn-sm";
+        removeBtn.textContent = "Remove";
+        removeBtn.addEventListener("click", clearProof);
+
+        actions.append(replaceBtn, removeBtn);
+        proofPreview.append(meta, actions);
+        proofDropzone.hidden = true;
+        proofPreview.hidden = false;
+      }
+
+      proofInput.addEventListener("change", () => {
+        if (proofInput.files && proofInput.files[0]) handleProofFile(proofInput.files[0]);
+      });
+
+      ["dragenter", "dragover"].forEach((evt) => {
+        proofDropzone.addEventListener(evt, (e) => { e.preventDefault(); proofDropzone.classList.add("dragover"); });
+      });
+      ["dragleave", "drop"].forEach((evt) => {
+        proofDropzone.addEventListener(evt, (e) => { e.preventDefault(); proofDropzone.classList.remove("dragover"); });
+      });
+      proofDropzone.addEventListener("drop", (e) => {
+        const file = e.dataTransfer?.files?.[0];
+        if (file) handleProofFile(file);
+      });
+
+      /* ----------------------------------------------------------------
+         12. Unique Team Entry QR Generator (qrcodejs + Canvas Fallback)
+         ---------------------------------------------------------------- */
+      let lastRegId = "";
+
+      function drawFallbackQrCanvas(text, size) {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size, size);
+        const grid = 25;
+        const pad = 10;
+        const cell = (size - pad * 2) / grid;
+        let hash = 2166136261;
+        for (let i = 0; i < text.length; i++) {
+          hash ^= text.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        function drawFinder(ox, oy) {
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(pad + ox * cell, pad + oy * cell, 7 * cell, 7 * cell);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(pad + (ox + 1) * cell, pad + (oy + 1) * cell, 5 * cell, 5 * cell);
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(pad + (ox + 2) * cell, pad + (oy + 2) * cell, 3 * cell, 3 * cell);
+        }
+        drawFinder(0, 0);
+        drawFinder(grid - 7, 0);
+        drawFinder(0, grid - 7);
+        ctx.fillStyle = "#000000";
+        for (let r = 0; r < grid; r++) {
+          for (let c = 0; c < grid; c++) {
+            const inFinder = (r < 8 && c < 8) || (r < 8 && c >= grid - 8) || (r >= grid - 8 && c < 8);
+            if (inFinder) continue;
+            hash ^= (r * 31 + c * 17 + text.charCodeAt((r + c) % text.length));
+            hash = Math.imul(hash, 16777619);
+            if ((hash >>> 0) % 2 === 0) ctx.fillRect(pad + c * cell, pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+        return canvas;
+      }
+
+      function renderTeamQr(payloadObj) {
+        const container = document.getElementById("qrContainer");
+        container.innerHTML = "";
+        const text = JSON.stringify(payloadObj);
+        if (typeof window.QRCode === "function") {
+          try {
+            new window.QRCode(container, {
+              text,
+              width: 148,
+              height: 148,
+              colorDark: "#000000",
+              colorLight: "#ffffff",
+              correctLevel: window.QRCode.CorrectLevel.M
+            });
+            return true;
+          } catch (_) {
+            // Fall through to canvas fallback
+          }
+        }
+        container.appendChild(drawFallbackQrCanvas(text, 148));
+        return false;
+      }
+
+      document.getElementById("downloadQrBtn").addEventListener("click", () => {
+        const container = document.getElementById("qrContainer");
+        const canvas = container.querySelector("canvas");
+        const img = container.querySelector("img");
+        const toast = document.getElementById("successToast");
+        const dataUrl = canvas ? canvas.toDataURL("image/png") : (img?.src || "");
+        if (!dataUrl) { toast.textContent = "QR image is still rendering. Please try again."; return; }
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = `${lastRegId || "hacktrix-2k27"}-qr.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        toast.textContent = `Downloaded ${link.download}`;
+      });
+
+      document.getElementById("printPassBtn").addEventListener("click", () => {
+        document.body.classList.add("printing-pass");
+        const cleanup = () => { document.body.classList.remove("printing-pass"); window.removeEventListener("afterprint", cleanup); };
+        window.addEventListener("afterprint", cleanup);
+        window.print();
+        setTimeout(cleanup, 1200);
+      });
+
+      /* ----------------------------------------------------------------
+         13. Registration Form, Validation & One-Way Apps Script POST
+         ---------------------------------------------------------------- */
+      const form = document.getElementById("registrationForm");
+      const successView = document.getElementById("registrationSuccess");
+      const modalTitle = document.getElementById("registerModalTitle");
+      const modalSubtitle = document.getElementById("registerModalSubtitle");
+      const teamSizeSelect = document.getElementById("teamSize");
+      const member4Wrap = document.getElementById("member4Wrap");
+      const copyIdBtn = document.getElementById("copyIdBtn");
+
+      function showFormView() {
+        form.hidden = false;
+        successView.hidden = true;
+        modalTitle.textContent = "Register Your Team";
+        modalSubtitle.textContent = "HACKTRIX 2K27 · 19–20 Feb 2027 · 3–4 Members · Max 70 Teams";
+        document.getElementById("modalToast").textContent = "";
+        refreshSlotUI();
+      }
+
+      function syncMemberInputs() {
+        const size = Number(teamSizeSelect.value);
+        const show4 = size === 4;
+        member4Wrap.style.display = show4 ? "flex" : "none";
+        document.getElementById("member4").required = show4;
+        if (!show4) setFieldState("member4", "");
+        const total = size * FEE_PER_PARTICIPANT;
+        document.getElementById("feeFormula").textContent = `₹${FEE_PER_PARTICIPANT} × ${size} members`;
+        document.getElementById("feeTotalDisplay").textContent = `₹${total.toLocaleString("en-IN")}`;
+      }
+
+      teamSizeSelect.addEventListener("change", syncMemberInputs);
+      syncMemberInputs();
+
+      function setFieldState(fieldName, msg) {
+        const wrapper = form.querySelector(`[data-field="${fieldName}"]`);
+        if (!wrapper) return;
+        const err = wrapper.querySelector(".field-error");
+        wrapper.classList.toggle("invalid", Boolean(msg));
+        if (err) err.textContent = msg;
+      }
+
+      function validateField(fieldName) {
+        const size = Number(teamSizeSelect.value);
+        const val = (id) => (document.getElementById(id)?.value || "").trim();
+        switch (fieldName) {
+          case "teamName":
+            if (!val("teamName")) return setFieldState(fieldName, "Please enter a team name."), false;
+            if (val("teamName").length < 2) return setFieldState(fieldName, "At least 2 characters required."), false;
+            setFieldState(fieldName, ""); return true;
+          case "leaderName":
+            if (!val("leaderName")) return setFieldState(fieldName, "Team leader name is required."), false;
+            setFieldState(fieldName, ""); return true;
+          case "email":
+            if (!val("email")) return setFieldState(fieldName, "Email address is required."), false;
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email"))) return setFieldState(fieldName, "Enter a valid email address."), false;
+            setFieldState(fieldName, ""); return true;
+          case "phone": {
+            const digits = val("phone").replace(/\D/g, "");
+            if (!digits) return setFieldState(fieldName, "Phone number is required."), false;
+            if (digits.length < 10 || digits.length > 13) return setFieldState(fieldName, "Enter a valid 10-digit phone number."), false;
+            setFieldState(fieldName, ""); return true;
+          }
+          case "track":
+            if (!val("trackSelect")) return setFieldState(fieldName, "Please select a track."), false;
+            setFieldState(fieldName, ""); return true;
+          case "member2":
+            if (!val("member2")) return setFieldState(fieldName, "Member 2 name is required."), false;
+            setFieldState(fieldName, ""); return true;
+          case "member3":
+            if (!val("member3")) return setFieldState(fieldName, "Member 3 name is required."), false;
+            setFieldState(fieldName, ""); return true;
+          case "member4":
+            if (size < 4) return setFieldState(fieldName, ""), true;
+            if (!val("member4")) return setFieldState(fieldName, "Member 4 name is required."), false;
+            setFieldState(fieldName, ""); return true;
+          default: return true;
+        }
+      }
+
+      const fieldMap = [
+        ["teamName", "teamName"],
+        ["leaderName", "leaderName"],
+        ["email", "email"],
+        ["phone", "phone"],
+        ["trackSelect", "track"],
+        ["member2", "member2"],
+        ["member3", "member3"],
+        ["member4", "member4"]
+      ];
+
+      fieldMap.forEach(([inputId, fieldName]) => {
+        const el = document.getElementById(inputId);
+        if (!el) return;
+        el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => { if (el.dataset.touched === "true") validateField(fieldName); });
+        el.addEventListener("blur", () => { el.dataset.touched = "true"; validateField(fieldName); });
+      });
+
+      function generateUniqueRegId(existingList) {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const used = new Set(existingList.map((r) => r.regId));
+        for (let attempt = 0; attempt < 50; attempt++) {
+          let code = "";
+          if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+            const arr = new Uint8Array(4);
+            window.crypto.getRandomValues(arr);
+            for (let i = 0; i < 4; i++) code += chars[arr[i] % chars.length];
+          } else {
+            for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+          }
+          const candidate = `HTX2K27-${code}`;
+          if (!used.has(candidate)) return candidate;
+        }
+        return `HTX2K27-${Date.now().toString(36).slice(-4).toUpperCase()}`;
+      }
+
+      async function sendToWebhook(record) {
+        if (!isWebhookConfigured()) {
+          return "Team Entry Pass generated. To sync entries and live counts with your restricted organizer spreadsheet, configure REGISTRATION_WEBHOOK_URL with your /exec URL.";
+        }
+
+        try {
+          await fetch(REGISTRATION_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(record)
+          });
+          setTimeout(fetchLiveRegistrationCount, 1500);
+          return "Submitted privately to HACKTRIX 2K27 organizers. Save or print your Team Entry QR Pass below.";
+        } catch (_) {
+          return "Pass generated offline. Please retry submission when connected so organizers receive your entry.";
+        }
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const currentList = getRegistrations();
+        const maxTeams = liveCountState.maxTeams || MAX_TEAMS;
+        if (getActiveCount() >= maxTeams) { refreshSlotUI(); return; }
+
+        let allValid = true;
+        fieldMap.forEach(([inputId, fieldName]) => {
+          const el = document.getElementById(inputId);
+          if (el) el.dataset.touched = "true";
+          if (!validateField(fieldName)) allValid = false;
+        });
+
+        if (!allValid) {
+          const firstInvalid = form.querySelector(".form-field.invalid input, .form-field.invalid select");
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        const size = Number(teamSizeSelect.value);
+        const totalFee = size * FEE_PER_PARTICIPANT;
+        const teamName = document.getElementById("teamName").value.trim();
+        const leader = document.getElementById("leaderName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const track = document.getElementById("trackSelect").value;
+        const utr = document.getElementById("utrInput").value.trim();
+
+        const members = [
+          leader,
+          document.getElementById("member2").value.trim(),
+          document.getElementById("member3").value.trim()
+        ];
+        if (size === 4) members.push(document.getElementById("member4").value.trim());
+
+        const regId = generateUniqueRegId(currentList);
+        lastRegId = regId;
+
+        const qrPayload = {
+          regId,
+          teamName,
+          leader,
+          phone,
+          email,
+          track,
+          size,
+          members,
+          utr: utr || "Pending",
+          event: EVENT_NAME
+        };
+
+        const storedRecord = {
+          ...qrPayload,
+          totalFee,
+          paymentProof: attachedProof ? { ...attachedProof } : null,
+          createdAt: new Date().toISOString()
+        };
+
+        // Store only non-PII Team ID metadata locally (full details go only to the restricted organizer webhook)
+        currentList.push({ regId, createdAt: storedRecord.createdAt });
+        saveRegistrations(currentList);
+        if (liveCountState.isLive && typeof liveCountState.count === "number") {
+          liveCountState.count += 1;
+        }
+        refreshSlotUI();
+
+        document.getElementById("generatedRegId").textContent = regId;
+        document.getElementById("sumTeamName").textContent = teamName;
+        document.getElementById("sumLeader").textContent = leader;
+        document.getElementById("sumPhone").textContent = phone;
+        document.getElementById("sumTrack").textContent = track;
+        document.getElementById("sumSize").textContent = `${size} Members`;
+        document.getElementById("sumFee").textContent = `₹${totalFee.toLocaleString("en-IN")}`;
+        document.getElementById("sumUtr").textContent = utr || "Pending verification";
+        document.getElementById("sumProof").textContent = attachedProof ? `${attachedProof.name} (${attachedProof.sizeLabel})` : "Not attached";
+        document.getElementById("sumMembers").textContent = members.join(", ");
+        document.getElementById("successToast").textContent = "";
+
+        const webhookNoteEl = document.getElementById("webhookStatusNote");
+        webhookNoteEl.textContent = "Recording registration...";
+
+        form.hidden = true;
+        successView.hidden = false;
+        modalTitle.textContent = "Team Entry QR Pass Ready";
+        modalSubtitle.textContent = "Present your Team ID and QR code with valid college IDs at check-in";
+
+        const usedLibrary = renderTeamQr(qrPayload);
+        const webhookStatus = await sendToWebhook(storedRecord);
+        webhookNoteEl.textContent = usedLibrary ? webhookStatus : `${webhookStatus} (Offline QR fallback used.)`;
+      });
+
+      copyIdBtn.addEventListener("click", async () => {
+        const regId = document.getElementById("generatedRegId").textContent.trim();
+        try {
+          await navigator.clipboard.writeText(regId);
+          copyIdBtn.textContent = "Copied!";
+        } catch (_) {
+          const helper = document.createElement("textarea");
+          helper.value = regId;
+          helper.setAttribute("readonly", "");
+          helper.style.position = "fixed";
+          helper.style.opacity = "0";
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand("copy");
+          document.body.removeChild(helper);
+          copyIdBtn.textContent = "Copied!";
+        }
+        setTimeout(() => { copyIdBtn.textContent = "Copy Team ID"; }, 2000);
+      });
+
+      document.getElementById("registerAnotherBtn").addEventListener("click", () => {
+        form.reset();
+        clearProof();
+        fieldMap.forEach(([inputId, fieldName]) => {
+          const el = document.getElementById(inputId);
+          if (el) delete el.dataset.touched;
+          setFieldState(fieldName, "");
+        });
+        teamSizeSelect.value = "3";
+        syncMemberInputs();
+        showFormView();
+        document.getElementById("teamName").focus();
+      });
+
+      document.querySelectorAll("[data-open-register]").forEach((btn) => {
+        btn.addEventListener("click", () => { showFormView(); fetchLiveRegistrationCount(); openModal("registerModal"); });
+      });
+
+      document.getElementById("backToTopBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      });
+
+      refreshSlotUI();
+    })();
+  </script>
+</body>
+</html>

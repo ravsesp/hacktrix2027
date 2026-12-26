@@ -1,0 +1,6 @@
+{
+  "name": "HACKTRIX 2027",
+  "description": "Official launch website for HACKTRIX 2027, an offline hackathon hosted by Clustrix (Dept. of CSE - Data Science) at St. Peter's Engineering College, Maisammaguda, in official collaboration with Onyx Edutech.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
